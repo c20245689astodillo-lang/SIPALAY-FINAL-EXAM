@@ -73,46 +73,46 @@ export async function POST({ request }) {
 			html: `<!doctype html>
 <html lang="en">
 	<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head>
-	<body style="margin:0;background:#f7f8fc;padding:0;color:#26354d;font-family:Arial,Helvetica,sans-serif;">
-		<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f7f8fc;padding:26px 14px;">
+	<body style="margin:0;background:#f3eee2;padding:0;color:#183d43;font-family:Arial,Helvetica,sans-serif;">
+		<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f3eee2;padding:26px 14px;">
 			<tr><td align="center">
-				<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:800px;background:#ffffff;border:1px solid #e6d9ec;border-radius:18px;overflow:hidden;">
+				<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:800px;background:#fffdf8;border:1px solid #d9ded5;border-radius:18px;overflow:hidden;">
 					<tr><td style="padding:28px 32px 20px;">
 						<table role="presentation" cellspacing="0" cellpadding="0"><tr>
-							<td align="center" valign="middle" width="64" height="64" style="width:64px;height:64px;border:1px solid #762d88;border-radius:14px;color:#762d88;font-size:28px;font-weight:bold;">S</td>
+							<td align="center" valign="middle" width="64" height="64" style="width:64px;height:64px;border:1px solid #173f46;border-radius:14px;color:#173f46;font-size:28px;font-weight:bold;">S</td>
 							<td style="padding-left:15px;">
-								<p style="margin:0;color:#762d88;font-size:16px;font-weight:bold;letter-spacing:1px;">SIPALAY VISITOR GUIDE</p>
-								<p style="margin:5px 0 0;color:#762d88;font-size:12px;letter-spacing:2px;text-transform:uppercase;">Coastal heritage &amp; travel</p>
+								<p style="margin:0;color:#173f46;font-size:16px;font-weight:bold;letter-spacing:1px;">SIPALAY VISITOR GUIDE</p>
+								<p style="margin:5px 0 0;color:#285b49;font-size:12px;letter-spacing:2px;text-transform:uppercase;">Coastal heritage &amp; travel</p>
 							</td>
 						</tr></table>
 					</td></tr>
 					<tr><td style="padding:0 32px;">
-						<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border:1px solid #762d88;border-top:4px solid #ffda4d;border-radius:16px;overflow:hidden;">
-							<tr><td style="background:#712982;padding:30px 34px 32px;">
-								<p style="margin:0 0 12px;color:#ffda4d;font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;">New visitor inquiry</p>
+						<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border:1px solid #173f46;border-top:4px solid #e9b76f;border-radius:16px;overflow:hidden;">
+							<tr><td style="background:#173f46;padding:30px 34px 32px;">
+								<p style="margin:0 0 12px;color:#f2c982;font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;">New visitor inquiry</p>
 								<h1 style="margin:0;color:#ffffff;font-size:30px;line-height:1.2;">Someone reached out about Sipalay</h1>
-								<p style="margin:12px 0 0;color:#ffffff;font-size:16px;line-height:1.6;">A message came in through your visitor guide.</p>
+								<p style="margin:12px 0 0;color:#e4eee9;font-size:16px;line-height:1.6;">A message came in through your visitor guide.</p>
 							</td></tr>
 							<tr><td style="padding:30px 34px 34px;">
-								<p style="margin:0 0 8px;color:#762d88;font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;">From</p>
-								<p style="margin:0;color:#762d88;font-size:24px;font-weight:bold;line-height:1.35;">${safeName}</p>
-								<p style="margin:5px 0 22px;font-size:15px;line-height:1.5;"><a href="mailto:${safeEmail}" style="color:#762d88;text-decoration:underline;">${safeEmail}</a></p>
-								<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border:1px solid #dfcce7;border-radius:12px;">
+								<p style="margin:0 0 8px;color:#285b49;font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;">From</p>
+								<p style="margin:0;color:#183d43;font-size:24px;font-weight:bold;line-height:1.35;">${safeName}</p>
+								<p style="margin:5px 0 22px;font-size:15px;line-height:1.5;"><a href="mailto:${safeEmail}" style="color:#285b49;text-decoration:underline;">${safeEmail}</a></p>
+								<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border:1px solid #d9ded5;border-radius:12px;">
 									<tr><td style="padding:18px 20px;">
-										<p style="margin:0 0 10px;color:#762d88;font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;">Message</p>
-										<p style="margin:0;color:#26354d;font-size:16px;line-height:1.7;">${safeMessage}</p>
+										<p style="margin:0 0 10px;color:#285b49;font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;">Message</p>
+										<p style="margin:0;color:#183d43;font-size:16px;line-height:1.7;">${safeMessage}</p>
 									</td></tr>
 								</table>
 								<table role="presentation" cellspacing="0" cellpadding="0" style="margin-top:24px;">
-									<tr><td align="center" style="border-radius:999px;background:#ffda4d;">
-										<a href="mailto:${safeEmail}?subject=Reply%20to%20your%20Sipalay%20inquiry" style="display:inline-block;padding:15px 24px;color:#762d88;font-size:15px;font-weight:bold;text-decoration:none;">Reply to ${safeName}</a>
+									<tr><td align="center" style="border-radius:999px;background:#e9b76f;">
+										<a href="mailto:${safeEmail}?subject=Reply%20to%20your%20Sipalay%20inquiry" style="display:inline-block;padding:15px 24px;color:#173f46;font-size:15px;font-weight:bold;text-decoration:none;">Reply to ${safeName}</a>
 									</td></tr>
 								</table>
-								<p style="margin:18px 0 0;color:#762d88;font-size:14px;line-height:1.6;">You can also reply directly to this email to get back in touch.</p>
+								<p style="margin:18px 0 0;color:#566c67;font-size:14px;line-height:1.6;">You can also reply directly to this email to get back in touch.</p>
 							</td></tr>
 						</table>
 					</td></tr>
-					<tr><td style="padding:18px 32px 24px;color:#6a6170;font-size:12px;line-height:1.5;">Sipalay Visitor Guide · A slower way to meet the coast.</td></tr>
+					<tr><td style="padding:18px 32px 24px;color:#566c67;font-size:12px;line-height:1.5;">Sipalay Visitor Guide · A slower way to meet the coast.</td></tr>
 				</table>
 			</td></tr>
 		</table>
