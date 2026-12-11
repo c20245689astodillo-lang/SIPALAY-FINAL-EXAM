@@ -125,3 +125,50 @@ motion.add("(prefers-reduced-motion: no-preference)", () => {
 motion.add("(prefers-reduced-motion: reduce)", () => {
 	if (progressBar) gsap.set(progressBar, { scaleX: 0 });
 });
+
+// Extra coastal motion inspired by the reference site; the required classwork
+// animations above remain unchanged.
+const coastalMotion = gsap.matchMedia();
+
+coastalMotion.add("(prefers-reduced-motion: no-preference) and (min-width: 761px)", () => {
+	gsap.utils.toArray(".home-hero").forEach((hero) => {
+		const photo = hero.querySelector(".home-hero-photo");
+		if (!photo) return;
+
+		gsap.to(photo, {
+			scale: 1.1,
+			yPercent: 5,
+			ease: "none",
+			scrollTrigger: {
+				trigger: hero,
+				start: "top top",
+				end: "bottom top",
+				scrub: 0.8,
+				invalidateOnRefresh: true,
+			},
+		});
+	});
+});
+
+coastalMotion.add("(prefers-reduced-motion: no-preference)", () => {
+	gsap.utils.toArray(".card-image img").forEach((image) => {
+		const card = image.closest(".content-card");
+
+		gsap.fromTo(
+			image,
+			{ scale: 1.08 },
+			{
+				scale: 1,
+				duration: 0.95,
+				ease: "power2.out",
+				clearProps: "transform",
+				scrollTrigger: {
+					trigger: card || image,
+					start: "top 86%",
+					toggleActions: "play none none reverse",
+					invalidateOnRefresh: true,
+				},
+			},
+		);
+	});
+});
