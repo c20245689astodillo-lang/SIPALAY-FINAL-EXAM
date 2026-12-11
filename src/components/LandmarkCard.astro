@@ -2,9 +2,10 @@
 interface Landmark {
 	name: string;
 	category: string;
+	location: string;
 	description: string;
-	imageSrc?: string;
-	imageAlt?: string;
+	imageSrc: string;
+	imageAlt: string;
 	mapUrl: string;
 	sourceUrl?: string;
 }
@@ -18,14 +19,13 @@ const { landmark, index } = Astro.props;
 ---
 
 <article class="content-card landmark-card reveal">
-	{landmark.imageSrc && (
-		<figure class="card-image">
-			<img src={landmark.imageSrc} alt={landmark.imageAlt ?? ""} loading="lazy" />
-		</figure>
-	)}
+	<figure class="card-image">
+		<img src={landmark.imageSrc} alt={landmark.imageAlt} loading="lazy" />
+	</figure>
 	<div class="card-copy">
 		<span class="card-number">{String(index + 1).padStart(2, "0")} · {landmark.category}</span>
 		<h3>{landmark.name}</h3>
+		<p class="card-location"><strong>Where:</strong> {landmark.location}</p>
 		<p>{landmark.description}</p>
 		<div class="card-links">
 			<a class="reference-link" href={landmark.mapUrl} target="_blank" rel="noreferrer">Find on map <span aria-hidden="true">↗</span></a>

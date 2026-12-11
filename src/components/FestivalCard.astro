@@ -2,9 +2,10 @@
 interface Festival {
 	name: string;
 	season: string;
+	location: string;
 	description: string;
-	imageSrc?: string;
-	imageAlt?: string;
+	imageSrc: string;
+	imageAlt: string;
 	sourceUrl?: string;
 	sourceLabel?: string;
 }
@@ -18,14 +19,13 @@ const { festival, index } = Astro.props;
 ---
 
 <article class="content-card festival-card reveal">
-	{festival.imageSrc && (
-		<figure class="card-image">
-			<img src={festival.imageSrc} alt={festival.imageAlt ?? ""} loading="lazy" />
-		</figure>
-	)}
+	<figure class="card-image">
+		<img src={festival.imageSrc} alt={festival.imageAlt} loading="lazy" />
+	</figure>
 	<div class="card-copy">
 		<span class="card-number">{String(index + 1).padStart(2, "0")} · {festival.season}</span>
 		<h3>{festival.name}</h3>
+		<p class="card-location"><strong>Where:</strong> {festival.location}</p>
 		<p>{festival.description}</p>
 		{festival.sourceUrl && festival.sourceLabel && (
 			<a class="reference-link" href={festival.sourceUrl} target="_blank" rel="noreferrer">

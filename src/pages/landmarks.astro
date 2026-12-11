@@ -7,7 +7,7 @@ import sipalayHeroPhoto from "./images/sipalay-beach-paolobon140.jpg";
 import sugarBeachPhoto from "./images/sugar-beach.jpg";
 import campomanesBayPhoto from "./images/campomanes-bay.jpg";
 import puntaBalloPhoto from "./images/punta-ballo-beach.jpg";
-import wreckPhoto from "./images/mv-guimaras-juliens-wreck.webp";
+import mamaraCavePhoto from "./images/mamara-cave.jpg";
 import anajauanPhoto from "./images/anajauan-turtle-island.jpg";
 import tinagongDagatPhoto from "./images/tinagong-dagat.jpg";
 
@@ -18,42 +18,47 @@ const landmarks = [
 	{
 		name: "Sugar Beach",
 		category: "Coastal landmark",
-		description: "A long, sandy shoreline in Barangay Nauhang, framed by palms and forested hills. Ask local hosts about current boat access and sea conditions.",
+		location: "Barangay Nauhang (Langub side), northern Sipalay City.",
+		description: "A long, light-brown shoreline backed by palms and forested hills. Check the current beach access route and sea conditions with local hosts.",
 		imageSrc: sugarBeachPhoto.src,
 		imageAlt: "Aerial view of Sugar Beach and its long sandy shoreline in Sipalay",
 		mapUrl: mapSearch("Sugar Beach"),
-		sourceUrl: "https://www.thepoortraveler.net/2018/03/sipalay-beach-resort-pool-view/",
+		sourceUrl: "https://www.pna.gov.ph/articles/1147646",
 	},
 	{
 		name: "Campomanes Bay",
 		category: "Bay & marine life",
+		location: "Barangay Maricalum on the southern Sipalay coast, within the Campomanes–Ballo Marine Reserve.",
 		description: "A sheltered coastal bay known for marine scenery and nearby dive sites. Follow local guidance for boat trips and water activities.",
 		imageSrc: campomanesBayPhoto.src,
 		imageAlt: "A local outrigger boat on the calm water of Campomanes Bay",
 		mapUrl: mapSearch("Campomanes Bay"),
-		sourceUrl: "https://sipalaycity.gov.ph/campomanes-bay/",
+		sourceUrl: "https://www.tourism.gov.ph/sports/venues/campomanes-bay",
 	},
 	{
 		name: "Punta Ballo Beach",
 		category: "Beach & diving",
+		location: "Barangay 4, southwest coast of Sipalay City.",
 		description: "A palm-lined beach on Sipalay's southwest coast, with shallow water and boat access to nearby dive areas. Check local conditions before swimming or snorkeling.",
 		imageSrc: puntaBalloPhoto.src,
 		imageAlt: "Aerial view of the sandy, forest-backed shore at Punta Ballo Beach",
 		mapUrl: mapSearch("Punta Ballo Beach"),
-		sourceUrl: "https://www.thepoortraveler.net/2018/03/sipalay-beach-resort-pool-view/",
+		sourceUrl: "https://negrosnowdaily.com/coastal-cleanup-in-sipalay/",
 	},
 	{
-		name: "M/V Guimaras (Julien's Wreck)",
-		category: "Underwater heritage",
-		description: "An offshore cargo shipwreck with coral growth, visited by divers and snorkelers with qualified local operators.",
-		imageSrc: wreckPhoto.src,
-		imageAlt: "The coral-covered remains of M/V Guimaras beneath Sipalay's clear water",
-		mapUrl: mapSearch("M/V Guimaras Julien's Wreck Sipalay"),
-		sourceUrl: "https://www.trip.com/travel-guide/attraction/western-visayas/m-v-guimaras-58353420/",
+		name: "Mamara Cave",
+		category: "Limestone cave",
+		location: "Barangay Mambaroto, inland from Sipalay City proper.",
+		description: "A limestone cave with stalactites and other rock formations. Water levels can change with the season, so arrange local guidance and check conditions before entering.",
+		imageSrc: mamaraCavePhoto.src,
+		imageAlt: "The limestone entrance to Mamara Cave, framed by ferns and native plants",
+		mapUrl: mapSearch("Mamara Cave"),
+		sourceUrl: "https://www.tripadvisor.com.ph/Attraction_Review-g651660-d4002554-Reviews-Mamara_Cave-Sipalay_Negros_Occidental_Negros_Island_Visayas.html",
 	},
 	{
 		name: "Anajauan (Turtle) Island",
 		category: "Island & reef",
+		location: "Off Sipalay's Cartagena coast; visitors reach the island by boat.",
 		description: "A small island reached by boat from Cartagena. Its shallow wreck and reef areas are best explored with local guidance and care for marine life.",
 		imageSrc: anajauanPhoto.src,
 		imageAlt: "A snorkeler passes through the coral-covered wreckage near Anajauan Island",
@@ -63,11 +68,12 @@ const landmarks = [
 	{
 		name: "Tinagong Dagat",
 		category: "Coastal hideaway",
-		description: "A cluster of green islets and clear shallows along Sipalay's coast. Check access, boat arrangements, and current conditions with local operators.",
+		location: "Sitio Latasan, Barangay 4, Sipalay City.",
+		description: "A sheltered resort landscape of small green islets, bridges, and calm water. Confirm current access and visitor arrangements with the resort before traveling.",
 		imageSrc: tinagongDagatPhoto.src,
 		imageAlt: "Aerial view of Tinagong Dagat's small green islands and shallow water",
 		mapUrl: mapSearch("Tinagong Dagat Sipalay"),
-		sourceUrl: "https://www.thepoortraveler.net/2018/03/sipalay-beach-resort-pool-view/",
+		sourceUrl: "https://www.tripzilla.ph/tinagong-dagat-negros-occidental/11517",
 	},
 ];
 ---
@@ -79,7 +85,7 @@ const landmarks = [
 	<PageHeader
 		eyebrow="Places, coastlines, and memory"
 		title="Heritage & landmarks"
-		description="From quiet beaches to an underwater wreck, explore the places that shape Sipalay City's coastal story."
+		description="Explore Sipalay's beaches, islands, sheltered waters, and limestone caves, with each place located across the city's coast and barangays."
 		imageSrc={sipalayHeroPhoto.src}
 		imageAlt="A wide shoreline with boats and green hills along Sipalay's coast"
 	/>
