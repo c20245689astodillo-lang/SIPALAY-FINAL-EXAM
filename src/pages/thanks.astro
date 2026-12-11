@@ -2,11 +2,36 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout title="Message received" description="Your visitor inquiry has been sent to the Sipalay guide team.">
-	<section class="section page-shell form-result reveal">
-		<span class="eyebrow">Visitor inquiry</span>
-		<h1>Thank you for reaching out.</h1>
-		<p>Your message has been sent. We’ll be in touch soon.</p>
-		<a class="button button-secondary" href="/">Return to the guide</a>
+<BaseLayout title="Message sent" description="Your visitor inquiry was sent to the Sipalay Visitor Guide.">
+	<section class="message-result page-shell" aria-labelledby="result-title">
+		<article class="message-result-card message-result-card--success reveal">
+			<div class="message-result-copy">
+				<p class="message-result-status">
+					<span class="message-result-status-icon" aria-hidden="true">✓</span>
+					Message sent successfully
+				</p>
+				<h1 id="result-title">Thanks for reaching out<span>!</span></h1>
+				<p class="message-result-description">Your note is on its way to the Sipalay Visitor Guide. We’ll reply to the email address you provided.</p>
+				<div class="message-result-actions">
+					<a class="button button-primary" href="/">Back to the guide <span aria-hidden="true">→</span></a>
+					<a class="message-result-link" href="/landmarks/">Explore Sipalay <span aria-hidden="true">↗</span></a>
+				</div>
+				<p class="message-result-footnote">You can keep exploring while you wait for a reply.</p>
+			</div>
+			<div class="message-result-art" aria-hidden="true">
+				<p class="message-result-art-caption">A little note goes a long way.</p>
+				<svg class="result-envelope" viewBox="0 0 240 190" fill="none">
+					<path d="M34 47h172a14 14 0 0 1 14 14v91a14 14 0 0 1-14 14H34a14 14 0 0 1-14-14V61a14 14 0 0 1 14-14Z" fill="currentColor" />
+					<path d="m22 59 84 65a23 23 0 0 0 28 0l84-65" stroke="#173f46" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+					<circle cx="177" cy="54" r="35" fill="#e9b76f" />
+					<path d="m161 54 11 11 22-24" stroke="#173f46" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+				</svg>
+				<div class="message-result-toast">
+					<span class="message-result-toast-dot"></span>
+					<span><strong>On its way to the guide</strong><small>Thanks for getting in touch</small></span>
+					<span class="message-result-toast-check" aria-hidden="true">✓</span>
+				</div>
+			</div>
+		</article>
 	</section>
 </BaseLayout>

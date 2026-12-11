@@ -2,11 +2,36 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout title="Message not sent" description="The visitor inquiry could not be sent right now.">
-	<section class="section page-shell form-result reveal">
-		<span class="eyebrow">Visitor inquiry</span>
-		<h1>Your message could not be sent.</h1>
-		<p>Please check the contact form settings or try again later.</p>
-		<a class="button button-secondary" href="/visit/#visitor-feedback">Back to the visitor form</a>
+<BaseLayout title="Message not sent" description="Your visitor inquiry was not sent. Return to the form and try again.">
+	<section class="message-result page-shell" aria-labelledby="result-title">
+		<article class="message-result-card message-result-card--error reveal">
+			<div class="message-result-copy">
+				<p class="message-result-status">
+					<span class="message-result-status-icon" aria-hidden="true">!</span>
+					Message not sent
+				</p>
+				<h1 id="result-title">Your note didn’t make it<span>.</span></h1>
+				<p class="message-result-description">Your inquiry was not delivered, so the Sipalay Visitor Guide has not received it. Please try sending it again.</p>
+				<div class="message-result-actions">
+					<a class="button button-primary" href="/visit/#visitor-feedback">Try the form again <span aria-hidden="true">↗</span></a>
+					<a class="message-result-link" href="/">Back to the guide <span aria-hidden="true">→</span></a>
+				</div>
+				<p class="message-result-footnote">If it still won’t send, please come back later and try again.</p>
+			</div>
+			<div class="message-result-art" aria-hidden="true">
+				<p class="message-result-art-caption">Let’s get your message through.</p>
+				<svg class="result-envelope" viewBox="0 0 240 190" fill="none">
+					<path d="M34 47h172a14 14 0 0 1 14 14v91a14 14 0 0 1-14 14H34a14 14 0 0 1-14-14V61a14 14 0 0 1 14-14Z" fill="currentColor" />
+					<path d="m22 59 84 65a23 23 0 0 0 28 0l84-65" stroke="#173f46" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+					<circle cx="177" cy="54" r="35" fill="#e9b76f" />
+					<path d="M177 35v22m0 12v1" stroke="#173f46" stroke-width="8" stroke-linecap="round" />
+				</svg>
+				<div class="message-result-toast">
+					<span class="message-result-toast-dot"></span>
+					<span><strong>Not in the inbox yet</strong><small>Return to the form to retry</small></span>
+					<span class="message-result-toast-check" aria-hidden="true">!</span>
+				</div>
+			</div>
+		</article>
 	</section>
 </BaseLayout>

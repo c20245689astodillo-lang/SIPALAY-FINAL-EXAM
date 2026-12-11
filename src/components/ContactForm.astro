@@ -38,16 +38,13 @@
 				body: new FormData(feedbackForm),
 				headers: { Accept: "application/json" },
 			});
-			const result = await response.json();
-			if (!response.ok) throw new Error(result.message || "Your message could not be sent.");
-			if (formStatus) formStatus.textContent = result.message;
-			feedbackForm.reset();
-		} catch (error) {
-			if (formStatus) {
-				formStatus.textContent = error instanceof Error
-					? error.message
-					: "Your message could not be sent. Please try again later.";
+			if (!response.ok) {
+				window.location.assign("/error/");
+				return;
 			}
+			window.location.assign("/thanks/");
+		} catch {
+			window.location.assign("/error/");
 		} finally {
 			if (submitButton) submitButton.disabled = false;
 		}
