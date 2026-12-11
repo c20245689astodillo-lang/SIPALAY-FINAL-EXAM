@@ -1,0 +1,34 @@
+---
+const links = [
+	{ href: "#top", label: "Home" },
+	{ href: "#landmarks", label: "Landmarks" },
+	{ href: "#festivals", label: "Festivals" },
+	{ href: "#visit", label: "Plan your visit" },
+];
+---
+
+<header class="site-header">
+	<div class="header-inner">
+			<a class="brand" href="#top" aria-label="Sipalay Coastal Heritage Guide home">
+			<span class="brand-mark" aria-hidden="true">
+				<svg viewBox="0 0 32 32" width="24" height="24" fill="none">
+					<path d="M4 19.5c4.2 0 4.2-4.5 8.4-4.5s4.2 4.5 8.4 4.5 4.2-4.5 7.2-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+					<path d="M4 25c4.2 0 4.2-4.5 8.4-4.5s4.2 4.5 8.4 4.5 4.2-4.5 7.2-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55" />
+					<circle cx="22.5" cy="8.5" r="3.5" fill="currentColor" />
+				</svg>
+			</span>
+			<span class="brand-copy">
+				<span class="brand-name">Sipalay</span>
+				<span class="brand-kicker">Coastal heritage guide</span>
+			</span>
+		</a>
+
+		<nav class="site-nav" aria-label="Main navigation">
+			{links.map(({ href, label }) => (
+				<a href={href}>
+					{label}
+				</a>
+			))}
+		</nav>
+	</div>
+</header>

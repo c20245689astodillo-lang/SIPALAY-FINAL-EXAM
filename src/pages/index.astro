@@ -1,16 +1,175 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+	title="Sipalay City, Negros Occidental"
+	description="A one-page coastal heritage guide to Sipalay City, Negros Occidental, featuring landmarks, festivals, and trip planning."
+>
+	<div class="page-shell">
+		<section id="top" class="hero anchor-section" aria-labelledby="home-title">
+			<div>
+				<span class="eyebrow">Negros Occidental · Philippines</span>
+				<h1 id="home-title">A slower way to meet <em>Sipalay.</em></h1>
+				<p class="hero-copy">
+					Discover the coastal landmarks, local celebrations, and stories that make Sipalay City a jewel of the Sugar Island.
+				</p>
+				<div class="hero-actions">
+					<a class="button button-primary" href="#landmarks">Explore landmarks <span aria-hidden="true">↓</span></a>
+					<a class="button button-secondary" href="#festivals">Meet the festivals</a>
+				</div>
+			</div>
+		</section>
+	</div>
+
+	<section class="section section-tinted" aria-labelledby="start-title">
+		<div class="page-shell">
+			<div class="section-heading">
+				<div>
+					<span class="eyebrow">Start exploring</span>
+					<h2 id="start-title">A little of everything.</h2>
+				</div>
+				<p>Take the guide one stop at a time, from coastal places to the celebrations that bring the city together.</p>
+			</div>
+			<div class="card-grid">
+				<a class="guide-card" href="#landmarks">
+					<div>
+						<span class="card-number">01 · PLACES</span>
+						<h3>Coast, cove, and heritage</h3>
+						<p>Meet the landmarks that give Sipalay its coastal character.</p>
+					</div>
+					<span class="card-arrow" aria-hidden="true">↗</span>
+				</a>
+				<a class="guide-card" href="#festivals">
+					<div>
+						<span class="card-number">02 · CULTURE</span>
+						<h3>Gather for a festival</h3>
+						<p>Get to know Pasaway Handurawan, the Burangoy kite festival, and local traditions.</p>
+					</div>
+					<span class="card-arrow" aria-hidden="true">↗</span>
+				</a>
+				<a class="guide-card" href="#visit">
+					<div>
+						<span class="card-number">03 · YOUR TRIP</span>
+						<h3>Plan a thoughtful visit</h3>
+						<p>Make space for local guidance, unhurried stops, and the coast.</p>
+					</div>
+					<span class="card-arrow" aria-hidden="true">↗</span>
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<section id="landmarks" class="section anchor-section" aria-labelledby="landmarks-title">
+		<div class="page-shell">
+			<div class="section-heading">
+				<div>
+					<span class="eyebrow">The places of Sipalay</span>
+					<h2 id="landmarks-title">Follow the coast. Find the stories.</h2>
+				</div>
+				<p>From sea and shore to the city's copper mining heritage, start with the landmarks that shape this coastal guide.</p>
+			</div>
+			<div class="content-grid">
+				<article class="content-card">
+					<span class="card-number">01 · BEACH</span>
+					<h3>Sugar Beach</h3>
+					<p>A popular stretch of Sipalay shoreline and one of the city's featured visitor attractions.</p>
+				</article>
+				<article class="content-card">
+					<span class="card-number">02 · BAY &amp; SHORE</span>
+					<h3>Campomanes Bay</h3>
+					<p>A coastal bay and one of Sipalay's traveler-listed attractions.</p>
+				</article>
+				<article class="content-card">
+					<span class="card-number">03 · COASTLINE</span>
+					<h3>Punta Ballo Beach</h3>
+					<p>A coastal beach included among Sipalay's well-known places to visit.</p>
+				</article>
+				<article class="content-card">
+					<span class="card-number">04 · HIDDEN WATERS</span>
+					<h3>Tinagong Dagat</h3>
+					<p>A distinctive Sipalay landmark and a natural starting point for a day of exploring.</p>
+				</article>
+				<article class="content-card">
+					<span class="card-number">05 · CAVE &amp; NATURE</span>
+					<h3>Mamara Cave</h3>
+					<p>A cave destination included in traveler listings of Sipalay's attractions.</p>
+				</article>
+				<article class="content-card">
+					<span class="card-number">06 · LOCAL HISTORY</span>
+					<h3>Copper Mining Heritage</h3>
+					<p>Explore the mining heritage that forms part of Sipalay's story and sense of place.</p>
+				</article>
+			</div>
+			<a
+				class="reference-link"
+				href="https://www.tripadvisor.com.ph/Attractions-g651660-Activities-Sipalay_Negros_Occidental_Negros_Island_Visayas.html"
+				target="_blank"
+				rel="noreferrer"
+			>
+				Browse more Sipalay attractions on Tripadvisor <span aria-hidden="true">↗</span>
+			</a>
+		</div>
+	</section>
+
+	<section id="festivals" class="section section-tinted anchor-section" aria-labelledby="festivals-title">
+		<div class="page-shell">
+			<div class="section-heading">
+				<div>
+					<span class="eyebrow">Festivals &amp; local celebrations</span>
+					<h2 id="festivals-title">A city that knows how to gather.</h2>
+				</div>
+				<p>From dance and pageantry to kites above the shore, Sipalay's celebrations bring local history and community into view.</p>
+			</div>
+			<div class="content-grid festival-grid">
+				<article class="content-card">
+					<span class="card-number">01 · DECEMBER 20</span>
+					<h3>Pasaway Handurawan Festival</h3>
+					<p>Held with Sipalay's founding anniversary, the celebration features street and arena dance competitions, copper-inspired costumes, cultural shows, and pageants such as Lin-ay Sang Sipalay. Check the city LGU for this year's program.</p>
+					<a class="reference-link" href="https://sipalaycity.gov.ph/" target="_blank" rel="noreferrer">Sipalay City LGU updates <span aria-hidden="true">↗</span></a>
+				</article>
+				<article class="content-card">
+					<span class="card-number">02 · CHARTER ANNIVERSARY SEASON</span>
+					<h3>Burangoy Tourism Kite Festival</h3>
+					<p>Colorful kites fill the sky over Poblacion Beach. The name joins <em>burador</em> (kite) and <em>barungoy</em> (flying fish); past programs have included kite-making workshops, displays, and flying competitions.</p>
+					<a class="reference-link" href="https://visayandailystar.com/sipalay-kite-festival-takes-off/" target="_blank" rel="noreferrer">Read the 2026 festival recap <span aria-hidden="true">↗</span></a>
+				</article>
+				<article class="content-card">
+					<span class="card-number">03 · COMMUNITY</span>
+					<h3>Barongoy Fishtival &amp; barangay fiestas</h3>
+					<p>Charter anniversary season also brings coastal celebrations and local barangay fiestas. Dates and programs vary, so check with local organizers before planning around an event.</p>
+					<a class="reference-link" href="https://visayandailystar.com/kite-fest-and-fishtival-in-sipalay/" target="_blank" rel="noreferrer">Read about the Fishtival <span aria-hidden="true">↗</span></a>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<section id="visit" class="section anchor-section" aria-labelledby="visit-title">
+		<div class="page-shell">
+			<div class="section-heading">
+				<div>
+					<span class="eyebrow">Before you go</span>
+					<h2 id="visit-title">Leave room for the unexpected.</h2>
+				</div>
+				<p>Use these notes as a starting point for a thoughtful trip, and check local sources for current transport, access, and event details.</p>
+			</div>
+			<div class="content-grid">
+				<article class="content-card">
+					<span class="card-number">01 · A GOOD START</span>
+					<h3>Make a little room</h3>
+					<p>Give yourself time between stops. A slower itinerary leaves room for the coast and the details along the way.</p>
+				</article>
+				<article class="content-card">
+					<span class="card-number">02 · LOCAL GUIDANCE</span>
+					<h3>Ask locally</h3>
+					<p>Check current access, transport, and event information with local sources as you plan your visit.</p>
+				</article>
+				<article class="content-card">
+					<span class="card-number">03 · CARE FOR PLACE</span>
+					<h3>Care for the coast</h3>
+					<p>Follow local guidance at each site, take your waste with you, and treat shared places with care.</p>
+				</article>
+			</div>
+		</div>
+	</section>
+</BaseLayout>

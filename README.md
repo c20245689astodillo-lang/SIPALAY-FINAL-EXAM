@@ -1,43 +1,40 @@
-# Astro Starter Kit: Minimal
+# Sipalay Coastal Heritage Guide
+
+A single-page Astro guide to the coastal landmarks and local celebrations of Sipalay City, Negros Occidental. Use the sticky navigation to scroll between the home, landmarks, festivals, and visit-planning sections.
+
+## Requirements
+
+- Node.js 22.23.4 or newer
+- npm
+
+## Getting started
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+The development server starts in background mode at `http://localhost:4321`.
 
-## 🚀 Project Structure
+Manage it with:
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```sh
+npx astro dev status
+npx astro dev logs
+npx astro dev stop
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Page sections
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+- `#top` — Home
+- `#landmarks` — Punta Ballo, Tinagong Dagat, Campomanes Bay, and copper mining heritage
+- `#festivals` — Pasaway Festival and Handuraw
+- `#visit` — Visit planning notes
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Stack and design tokens
 
-## 🧞 Commands
+- Astro with native in-page anchor navigation
+- Tailwind CSS v4 through `@tailwindcss/vite`
+- The palette is defined with Tailwind's `@theme` in `src/styles/global.css`; light and `.dark` semantic tokens are defined there too.
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Build the static site with `npm run build`.
