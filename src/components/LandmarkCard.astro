@@ -17,7 +17,7 @@ interface Props {
 const { landmark, index } = Astro.props;
 ---
 
-<article class="content-card landmark-card">
+<article class="content-card landmark-card reveal">
 	{landmark.imageSrc && (
 		<figure class="card-image">
 			<img src={landmark.imageSrc} alt={landmark.imageAlt ?? ""} loading="lazy" />

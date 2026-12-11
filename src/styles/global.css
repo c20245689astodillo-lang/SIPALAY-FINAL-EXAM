@@ -103,6 +103,24 @@
 	transform: translateY(0);
 }
 
+.scroll-progress {
+	position: fixed;
+	inset: 0 0 auto;
+	z-index: 100;
+	height: 3px;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.scroll-progress-bar {
+	display: block;
+	width: 100%;
+	height: 100%;
+	transform: scaleX(0);
+	transform-origin: left center;
+	background: #d69b4d;
+}
+
 .page-shell {
 	width: min(100% - 3rem, 1180px);
 	margin-inline: auto;

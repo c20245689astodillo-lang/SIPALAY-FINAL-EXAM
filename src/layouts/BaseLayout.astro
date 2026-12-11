@@ -35,12 +35,18 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 		</script>
 		<title>{title} | Sipalay Coastal Heritage Guide</title>
 	</head>
-	<body>
+	<body data-page={currentPath === "/" ? "home" : "inner"}>
 		<a class="skip-link" href="#main-content">Skip to content</a>
+		<div class="scroll-progress" aria-hidden="true">
+			<span class="scroll-progress-bar"></span>
+		</div>
 		<Header currentPath={currentPath} />
 		<main id="main-content">
 			<slot />
 		</main>
 		<Footer />
+		<script>
+			import "../scripts/animations.js";
+		</script>
 	</body>
 </html>

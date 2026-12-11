@@ -49,7 +49,7 @@ const featuredHighlights = [
 	</section>
 
 	<section class="section" aria-labelledby="overview-title">
-		<div class="page-shell overview-layout">
+		<div class="page-shell overview-layout reveal">
 			<div class="overview-title">
 				<span class="eyebrow">Get to know the city</span>
 				<h2 id="overview-title">A coast shaped by community and change.</h2>
@@ -64,7 +64,7 @@ const featuredHighlights = [
 
 	<section class="section section-tinted" aria-labelledby="highlights-title">
 		<div class="page-shell">
-			<div class="section-heading">
+			<div class="section-heading reveal">
 				<div>
 					<span class="eyebrow">A first look</span>
 					<h2 id="highlights-title">Three ways into Sipalay.</h2>
@@ -73,7 +73,7 @@ const featuredHighlights = [
 			</div>
 			<div class="card-grid">
 				{featuredHighlights.map((item, index) => (
-					<article class="content-card highlight-card">
+					<article class="content-card highlight-card reveal">
 						<figure class="card-image">
 							<img src={item.imageSrc} alt={item.imageAlt} loading="lazy" />
 						</figure>
@@ -90,7 +90,7 @@ const featuredHighlights = [
 	</section>
 
 	<section class="section" aria-labelledby="explore-title">
-		<div class="page-shell explore-panel">
+		<div class="page-shell explore-panel reveal">
 			<div>
 				<span class="eyebrow">Keep exploring</span>
 				<h2 id="explore-title">Choose your next page.</h2>
