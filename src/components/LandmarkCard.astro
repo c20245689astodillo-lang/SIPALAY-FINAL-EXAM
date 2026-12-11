@@ -1,0 +1,43 @@
+---
+interface Landmark {
+	name: string;
+	category: string;
+	description: string;
+	imageSrc?: string;
+	imageAlt?: string;
+	imageCredit?: string;
+	imageSourceUrl?: string;
+	mapUrl: string;
+	sourceUrl?: string;
+}
+
+interface Props {
+	landmark: Landmark;
+	index: number;
+}
+
+const { landmark, index } = Astro.props;
+---
+
+<article class="content-card landmark-card">
+	{landmark.imageSrc && (
+		<figure class="card-image">
+			<img src={landmark.imageSrc} alt={landmark.imageAlt ?? ""} loading="lazy" />
+			{landmark.imageCredit && landmark.imageSourceUrl && (
+				<figcaption>
+					Photo <a href={landmark.imageSourceUrl} target="_blank" rel="noreferrer">{landmark.imageCredit}</a> ·
+					<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>
+				</figcaption>
+			)}
+		</figure>
+	)}
+	<div class="card-copy">
+		<span class="card-number">{String(index + 1).padStart(2, "0")} · {landmark.category}</span>
+		<h3>{landmark.name}</h3>
+		<p>{landmark.description}</p>
+		<div class="card-links">
+			<a class="reference-link" href={landmark.mapUrl} target="_blank" rel="noreferrer">Find on map <span aria-hidden="true">↗</span></a>
+			{landmark.sourceUrl && <a class="reference-link" href={landmark.sourceUrl} target="_blank" rel="noreferrer">Source <span aria-hidden="true">↗</span></a>}
+		</div>
+	</div>
+</article>

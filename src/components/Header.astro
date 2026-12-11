@@ -1,15 +1,25 @@
 ---
+interface Props {
+	currentPath: string;
+}
+
+const { currentPath } = Astro.props;
 const links = [
-	{ href: "#top", label: "Home" },
-	{ href: "#landmarks", label: "Landmarks" },
-	{ href: "#festivals", label: "Festivals" },
-	{ href: "#visit", label: "Plan your visit" },
+	{ href: "/", label: "Home" },
+	{ href: "/landmarks/", label: "Landmarks" },
+	{ href: "/festivals/", label: "Festivals" },
+	{ href: "/visit/", label: "Plan your visit" },
 ];
+
+const isCurrent = (href: string) => {
+	const path = href === "/" ? "/" : href.replace(/\/$/, "");
+	return currentPath === path;
+};
 ---
 
 <header class="site-header">
 	<div class="header-inner">
-			<a class="brand" href="#top" aria-label="Sipalay Coastal Heritage Guide home">
+		<a class="brand" href="/" aria-label="Sipalay Coastal Heritage Guide home">
 			<span class="brand-mark" aria-hidden="true">
 				<svg viewBox="0 0 32 32" width="24" height="24" fill="none">
 					<path d="M4 19.5c4.2 0 4.2-4.5 8.4-4.5s4.2 4.5 8.4 4.5 4.2-4.5 7.2-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
@@ -25,10 +35,42 @@ const links = [
 
 		<nav class="site-nav" aria-label="Main navigation">
 			{links.map(({ href, label }) => (
-				<a href={href}>
-					{label}
-				</a>
+				<a href={href} aria-current={isCurrent(href) ? "page" : undefined}>{label}</a>
 			))}
 		</nav>
+
+		<button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">
+			<svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+				<path d="M20.2 15.1A8.2 8.2 0 0 1 8.9 3.8 8.3 8.3 0 1 0 20.2 15.1Z" />
+			</svg>
+			<svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+				<circle cx="12" cy="12" r="4" />
+				<path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+			</svg>
+			<span class="theme-toggle-label">Dark mode</span>
+		</button>
 	</div>
 </header>
+
+<script>
+	const toggle = document.querySelector<HTMLButtonElement>("#theme-toggle");
+	const label = toggle?.querySelector<HTMLElement>(".theme-toggle-label");
+
+	const syncThemeButton = () => {
+		const isDark = document.documentElement.classList.contains("dark");
+		toggle?.setAttribute("aria-pressed", String(isDark));
+		toggle?.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} mode`);
+		if (label) label.textContent = isDark ? "Light mode" : "Dark mode";
+	};
+
+	syncThemeButton();
+	toggle?.addEventListener("click", () => {
+		const isDark = document.documentElement.classList.toggle("dark");
+		try {
+			localStorage.setItem("sipalay-theme", isDark ? "dark" : "light");
+		} catch {
+			// The current page theme can still be changed without local storage.
+		}
+		syncThemeButton();
+	});
+</script>

@@ -1,0 +1,72 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ContactForm from "../components/ContactForm.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Section from "../components/Section.astro";
+import pumpBoatPhoto from "./images/sipalay-pump-boat-thetalltexan.jpg";
+
+const ccBySa = "https://creativecommons.org/licenses/by-sa/4.0/";
+---
+
+<BaseLayout
+	title="Visitor Guide & Tourism Desk"
+	description="Plan a visit to Sipalay City with transport notes, seasonal guidance, local tourism office hours, and a visitor feedback form."
+>
+	<PageHeader
+		eyebrow="Plan with care"
+		title="Visitor guide & tourism desk"
+		description="Start with practical details, check current local information, and leave room for the coast and community life."
+		imageSrc={pumpBoatPhoto.src}
+		imageAlt="A pump boat on Sipalay's coastal water, viewed from Perth Paradise Resort"
+		imageCredit="TheTallTexan"
+		imageSourceUrl="https://commons.wikimedia.org/wiki/File:Pump_boat_in_Sipalay.jpg"
+		imageLicense="CC BY-SA 4.0"
+		imageLicenseUrl={ccBySa}
+	/>
+
+	<Section
+		id="visitor-information"
+		eyebrow="Before you set out"
+		title="Practical visitor information."
+		description="Routes and conditions vary. Confirm transport, boat access, and event schedules with local operators and official city channels."
+	>
+		<div class="info-grid">
+			<article class="info-card">
+				<span class="card-number">01 · GETTING HERE</span>
+				<h3>Travel by road to Sipalay</h3>
+				<p>Public buses and vans connect Sipalay with larger Negros cities, including Bacolod and Dumaguete. In the city, tricycles can take visitors toward coastal barangays. Sugar Beach requires a boat crossing from Barangay Nauhang.</p>
+				<a class="reference-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sipalay+City,+Negros+Occidental,+Philippines" target="_blank" rel="noreferrer">Open directions to Sipalay <span aria-hidden="true">↗</span></a>
+			</article>
+			<article class="info-card">
+				<span class="card-number">02 · WHEN TO VISIT</span>
+				<h3>Choose a season that fits</h3>
+				<p>The drier months, roughly February to May, are often recommended for coastal visits. Weather and sea conditions still change, so check a local forecast before boat trips or water activities.</p>
+				<a class="reference-link" href="https://negros.travel/destinations/sipalay" target="_blank" rel="noreferrer">See current regional visitor notes <span aria-hidden="true">↗</span></a>
+			</article>
+			<article class="info-card">
+				<span class="card-number">03 · CITY TOURISM OFFICE</span>
+				<h3>Ask the local tourism desk</h3>
+				<p>The City Tourism Development and Promotion Office's published Citizens Charter lists weekday hours as 8:00 a.m.–5:00 p.m., without a noon break. Confirm current hours and contact details before visiting.</p>
+				<a class="reference-link" href="https://sipalaycity.gov.ph/wp-content/uploads/2023/10/Citizens-Charter-2022.pdf" target="_blank" rel="noreferrer">Read the Sipalay City Citizens Charter <span aria-hidden="true">↗</span></a>
+			</article>
+		</div>
+	</Section>
+
+	<Section
+		id="visitor-feedback"
+		variant="tinted"
+		eyebrow="Tourism inquiry & feedback"
+		title="Send a note to the guide."
+		description="Planning a trip to Sipalay? Ask me about the coast, local landmarks, or upcoming celebrations."
+	>
+		<div class="contact-layout">
+			<div class="contact-aside">
+				<h3>Need an official answer?</h3>
+				<p>For current travel information, festival schedules, and access conditions, check directly with the City Tourism Office.</p>
+				<a class="button button-secondary" href="https://sipalaycity.gov.ph/" target="_blank" rel="noreferrer">Visit the city website <span aria-hidden="true">↗</span></a>
+				<a class="text-link" href="/landmarks/">See the landmark map <span aria-hidden="true">→</span></a>
+			</div>
+			<ContactForm />
+		</div>
+	</Section>
+</BaseLayout>

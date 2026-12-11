@@ -1,0 +1,29 @@
+---
+interface Props {
+	id: string;
+	eyebrow: string;
+	title: string;
+	description: string;
+	variant?: "default" | "tinted";
+}
+
+const { id, eyebrow, title, description, variant = "default" } = Astro.props;
+const titleId = `${id}-title`;
+---
+
+<section
+	id={id}
+	class:list={["section", variant === "tinted" && "section-tinted", "anchor-section"]}
+	aria-labelledby={titleId}
+>
+	<div class="page-shell">
+		<div class="section-heading">
+			<div>
+				<span class="eyebrow">{eyebrow}</span>
+				<h2 id={titleId}>{title}</h2>
+			</div>
+			<p>{description}</p>
+		</div>
+		<slot />
+	</div>
+</section>

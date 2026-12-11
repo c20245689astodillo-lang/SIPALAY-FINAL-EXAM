@@ -1,6 +1,6 @@
 # Sipalay Coastal Heritage Guide
 
-A single-page Astro guide to the coastal landmarks and local celebrations of Sipalay City, Negros Occidental. Use the sticky navigation to scroll between the home, landmarks, festivals, and visit-planning sections.
+A multi-page cultural heritage and visitor guide to Sipalay City, Negros Occidental. The guide introduces local landmarks, community celebrations, and practical travel information.
 
 ## Requirements
 
@@ -16,7 +16,7 @@ npm run dev
 
 The development server starts in background mode at `http://localhost:4321`.
 
-Manage it with:
+Manage the background server with:
 
 ```sh
 npx astro dev status
@@ -24,17 +24,17 @@ npx astro dev logs
 npx astro dev stop
 ```
 
-## Page sections
+## Pages
 
-- `#top` — Home
-- `#landmarks` — Punta Ballo, Tinagong Dagat, Campomanes Bay, and copper mining heritage
-- `#festivals` — Pasaway Festival and Handuraw
-- `#visit` — Visit planning notes
+- `/` — Sipalay introduction, destination overview, featured landmarks and festival, and links to each guide page.
+- `/landmarks/` — Sipalay attractions, OpenStreetMap overview, and map links for each place.
+- `/festivals/` — Local festivals, a cultural calendar, and visitor etiquette.
+- `/visit/` — Transport notes, seasonal guidance, tourism office hours, and a visitor feedback form demonstration.
 
-## Stack and design tokens
+## Theme and photos
 
-- Astro with native in-page anchor navigation
-- Tailwind CSS v4 through `@tailwindcss/vite`
-- The palette is defined with Tailwind's `@theme` in `src/styles/global.css`; light and `.dark` semantic tokens are defined there too.
+- Use the header control to switch between light and dark themes. The choice is saved in local storage.
+- Sipalay photos are linked from Wikimedia Commons and credited with their license beside each image.
+- Landmark and festival content is kept with the relevant page. The tourism feedback form is a front-end demonstration and does not transmit messages.
 
 Build the static site with `npm run build`.

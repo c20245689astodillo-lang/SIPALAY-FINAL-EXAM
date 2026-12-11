@@ -1,15 +1,15 @@
 ---
 const links = [
-	{ href: "#landmarks", label: "Landmarks" },
-	{ href: "#festivals", label: "Festivals" },
-	{ href: "#visit", label: "Plan your visit" },
+	{ href: "/landmarks/", label: "Heritage & landmarks" },
+	{ href: "/festivals/", label: "Festivals" },
+	{ href: "/visit/", label: "Visitor guide" },
 ];
 ---
 
 <footer class="site-footer">
 	<div class="footer-inner">
 		<div>
-			<a class="brand" href="#top" aria-label="Sipalay Coastal Heritage Guide home">
+			<a class="brand" href="/" aria-label="Sipalay Coastal Heritage Guide home">
 				<span class="brand-mark" aria-hidden="true">
 					<svg viewBox="0 0 32 32" width="24" height="24" fill="none">
 						<path d="M4 19.5c4.2 0 4.2-4.5 8.4-4.5s4.2 4.5 8.4 4.5 4.2-4.5 7.2-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
@@ -22,10 +22,10 @@ const links = [
 					<span class="brand-kicker">Negros Occidental</span>
 				</span>
 			</a>
-			<p>A coastal heritage guide to the places and celebrations of Sipalay City.</p>
 		</div>
 		<nav class="footer-nav" aria-label="Footer navigation">
 			{links.map(({ href, label }) => <a href={href}>{label}</a>)}
+			<a href="https://sipalaycity.gov.ph/" target="_blank" rel="noreferrer">Sipalay City LGU ↗</a>
 		</nav>
 	</div>
 </footer>

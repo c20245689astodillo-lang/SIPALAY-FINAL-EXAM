@@ -1,0 +1,35 @@
+<form class="contact-form" id="visitor-feedback-form">
+	<div class="form-field">
+		<label for="contact-name">Your name</label>
+		<input id="contact-name" name="name" autocomplete="name" required />
+	</div>
+	<div class="form-field">
+		<label for="contact-email">Email address</label>
+		<input id="contact-email" name="email" type="email" autocomplete="email" required />
+	</div>
+	<div class="form-field form-field-full">
+		<label for="contact-message">Message</label>
+		<textarea id="contact-message" name="message" rows="5" minlength="10" required></textarea>
+	</div>
+	<div class="form-actions form-field-full">
+		<button class="button button-primary" type="submit">Send a message</button>
+		<p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+	</div>
+</form>
+
+<script>
+	const feedbackForm = document.querySelector<HTMLFormElement>("#visitor-feedback-form");
+	const formStatus = document.querySelector<HTMLElement>("#form-status");
+
+	feedbackForm?.addEventListener("submit", (event) => {
+		event.preventDefault();
+		if (!feedbackForm.reportValidity()) return;
+		const formData = new FormData(feedbackForm);
+		const subject = encodeURIComponent("Sipalay visitor inquiry");
+		const body = encodeURIComponent(
+			`Name: ${formData.get("name")}\nEmail: ${formData.get("email")}\n\n${formData.get("message")}`,
+		);
+		if (formStatus) formStatus.textContent = "Your email app should open with this message ready to send.";
+		window.location.href = `mailto:CONTACT_EMAIL?subject=${subject}&body=${body}`;
+	});
+</script>
