@@ -51,7 +51,7 @@ motion.add("(prefers-reduced-motion: no-preference)", () => {
 		}
 	}
 
-	const cardGroupSelector = ".trip-shortcuts, .card-grid, .content-grid, .tip-grid, .info-grid";
+	const cardGroupSelector = ".card-grid, .content-grid, .tip-grid, .info-grid";
 	const groupedCards = new Set();
 
 	gsap.utils.toArray(cardGroupSelector).forEach((group) => {
