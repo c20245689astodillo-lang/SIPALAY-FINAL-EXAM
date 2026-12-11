@@ -70,7 +70,7 @@ export async function POST({ request }) {
 			to: [CONTACT_TO_EMAIL],
 			replyTo: email,
 			subject: "New visitor inquiry — Sipalay Guide",
-			text: `NEW VISITOR INQUIRY — SIPALAY GUIDE\n\nFrom: ${name}\nReply to: ${email}\n\nMESSAGE\n${message}\n\nReply directly to this email to answer the visitor.`,
+			text: `NEW VISITOR INQUIRY — SIPALAY GUIDE\n\nFrom: ${name}\nReply to: ${email}\n\nMESSAGE\n${message}`,
 			html: `<!doctype html>
 <html lang="en">
 	<head>
@@ -87,20 +87,20 @@ export async function POST({ request }) {
 		<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f3eee2;padding:26px 14px;">
 			<tr><td align="center">
 				<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:800px;background:#fffdf8;border:1px solid #d9ded5;border-radius:18px;overflow:hidden;">
-					<tr><td class="sipalay-brand" bgcolor="#173f46" style="padding:16px 32px;background:#173f46;">
-						<table role="presentation" cellspacing="0" cellpadding="0"><tr>
-							<td align="center" valign="middle" width="48" height="48" bgcolor="#173f46" style="width:48px;height:48px;border-radius:50%;background:#173f46;">
-								<img src="${logoUrl}" width="42" height="42" alt="Sipalay logo" style="display:block;width:42px;height:42px;border:0;">
-							</td>
-							<td style="padding-left:12px;">
-								<p class="sipalay-brand-name" style="margin:0;color:#fffdf8;font-family:Georgia,'Times New Roman',serif;font-size:21px;font-weight:bold;">Sipalay</p>
-								<p class="sipalay-brand-tagline" style="margin:4px 0 0;color:#fffdf8;font-size:9px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;">Coastal heritage guide</p>
-							</td>
-						</tr></table>
-					</td></tr>
 					<tr><td style="padding:0 32px;">
 						<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border:1px solid #173f46;border-top:4px solid #e9b76f;border-radius:16px;overflow:hidden;">
-							<tr><td style="background:#173f46;padding:30px 34px 32px;">
+							<tr><td class="sipalay-brand" bgcolor="#173f46" style="background:#173f46;padding:20px 28px 0;">
+								<table role="presentation" cellspacing="0" cellpadding="0"><tr>
+									<td align="center" valign="middle" width="44" height="44" bgcolor="#173f46" style="width:44px;height:44px;border-radius:50%;background:#173f46;">
+										<img src="${logoUrl}" width="38" height="38" alt="Sipalay logo" style="display:block;width:38px;height:38px;border:0;">
+									</td>
+									<td style="padding-left:11px;">
+										<p class="sipalay-brand-name" style="margin:0;color:#fffdf8;font-family:Georgia,'Times New Roman',serif;font-size:19px;font-weight:bold;">Sipalay</p>
+										<p class="sipalay-brand-tagline" style="margin:3px 0 0;color:#fffdf8;font-size:8px;font-weight:bold;letter-spacing:1.4px;text-transform:uppercase;">Coastal heritage guide</p>
+									</td>
+								</tr></table>
+							</td></tr>
+							<tr><td bgcolor="#173f46" style="background:#173f46;padding:18px 28px 26px;">
 								<p style="margin:0 0 12px;color:#f2c982;font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;">New visitor inquiry</p>
 								<h1 style="margin:0;color:#ffffff;font-size:30px;line-height:1.2;">Someone reached out about Sipalay</h1>
 								<p style="margin:12px 0 0;color:#e4eee9;font-size:16px;line-height:1.6;">A message came in through your visitor guide.</p>
@@ -120,7 +120,6 @@ export async function POST({ request }) {
 										<a href="mailto:${safeEmail}?subject=Reply%20to%20your%20Sipalay%20inquiry" style="display:inline-block;padding:15px 24px;color:#173f46;font-size:15px;font-weight:bold;text-decoration:none;">Reply to ${safeName}</a>
 									</td></tr>
 								</table>
-								<p style="margin:18px 0 0;color:#566c67;font-size:14px;line-height:1.6;">You can also reply directly to this email to get back in touch.</p>
 							</td></tr>
 						</table>
 					</td></tr>

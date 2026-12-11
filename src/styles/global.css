@@ -766,20 +766,20 @@ textarea:focus-visible {
 
 .message-result {
 	display: grid;
-	min-height: calc(100svh - 156px);
+	min-height: calc(100svh - 110px);
 	align-items: center;
-	padding-block: clamp(2rem, 5vw, 4.5rem);
+	padding-block: clamp(1rem, 2.5vh, 2rem);
 }
 
 .message-result-card {
 	display: grid;
 	grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
 	align-items: center;
-	gap: clamp(2rem, 5vw, 4.5rem);
-	min-height: 580px;
+	gap: clamp(1.5rem, 3.5vw, 3rem);
+	min-height: 0;
 	border-radius: 30px;
 	background: #173f46;
-	padding: clamp(1.5rem, 5vw, 5.5rem);
+	padding: clamp(1.5rem, 3.2vw, 3rem);
 	box-shadow: var(--shadow);
 	color: #fffdf8;
 }
@@ -788,7 +788,7 @@ textarea:focus-visible {
 	display: flex;
 	align-items: center;
 	gap: 0.75rem;
-	margin: 0 0 2rem;
+	margin: 0 0 1.25rem;
 	color: #fffdf8;
 	font-size: 0.75rem;
 	font-weight: 850;
@@ -810,11 +810,11 @@ textarea:focus-visible {
 }
 
 .message-result-copy h1 {
-	max-width: 670px;
+	max-width: 620px;
 	margin: 0;
 	color: #fffdf8;
 	font-family: var(--font-sans);
-	font-size: clamp(3.25rem, 6.2vw, 6.4rem);
+	font-size: clamp(3rem, 4.2vw, 4.75rem);
 	font-weight: 800;
 	letter-spacing: -0.075em;
 	line-height: 0.98;
@@ -826,10 +826,10 @@ textarea:focus-visible {
 
 .message-result-description {
 	max-width: 590px;
-	margin: 1.5rem 0 2rem;
+	margin: 1.15rem 0 1.5rem;
 	color: rgb(255 253 248 / 88%);
-	font-size: clamp(1rem, 1.6vw, 1.2rem);
-	line-height: 1.75;
+	font-size: clamp(1rem, 1.25vw, 1.12rem);
+	line-height: 1.6;
 }
 
 .message-result-actions {
@@ -848,7 +848,7 @@ textarea:focus-visible {
 }
 
 .message-result-footnote {
-	margin: 1.8rem 0 0;
+	margin: 1.2rem 0 0;
 	color: rgb(255 253 248 / 72%);
 	font-size: 0.82rem;
 	line-height: 1.6;
@@ -856,7 +856,7 @@ textarea:focus-visible {
 
 .message-result-art {
 	display: flex;
-	min-height: 400px;
+	min-height: 310px;
 	flex-direction: column;
 	justify-content: center;
 	border: 1px solid rgb(255 253 248 / 68%);
@@ -874,9 +874,9 @@ textarea:focus-visible {
 
 .result-envelope {
 	display: block;
-	width: min(76%, 270px);
+	width: min(70%, 230px);
 	height: auto;
-	margin: 1.8rem auto 0;
+	margin: 1.25rem auto 0;
 	color: #fffdf8;
 }
 
@@ -886,7 +886,7 @@ textarea:focus-visible {
 	align-items: center;
 	gap: 0.8rem;
 	margin: -0.65rem auto 0;
-	width: min(100%, 420px);
+	width: min(100%, 380px);
 	border-radius: 15px;
 	background: #fffdf8;
 	padding: 1rem 1.1rem;
@@ -930,6 +930,42 @@ textarea:focus-visible {
 .message-result-card--error .message-result-copy h1 span,
 .message-result-card--error .message-result-toast-check {
 	color: #efb08b;
+}
+
+.dark .message-result--success {
+	width: 100%;
+	max-width: none;
+	margin-inline: 0;
+	padding-inline: max(1rem, calc((100vw - 1180px) / 2));
+	background: #fffdf8;
+}
+
+.dark .message-result--success .message-result-card--success {
+	border: 1px solid #d9ded5;
+	background: #fffdf8;
+	color: #173f46;
+}
+
+.dark .message-result--success .message-result-card--success .message-result-status {
+	color: #285b49;
+}
+
+.dark .message-result--success .message-result-card--success .message-result-copy h1 {
+	color: #173f46;
+}
+
+.dark .message-result--success .message-result-card--success .message-result-description,
+.dark .message-result--success .message-result-card--success .message-result-footnote {
+	color: #566c67;
+}
+
+.dark .message-result--success .message-result-card--success .message-result-link {
+	color: #173f46;
+}
+
+.dark .message-result--success .message-result-card--success .message-result-art {
+	border-color: #173f46;
+	background: #173f46;
 }
 
 @keyframes message-envelope-float {
