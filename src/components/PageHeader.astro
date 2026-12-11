@@ -5,38 +5,14 @@ interface Props {
 	description: string;
 	imageSrc: string;
 	imageAlt: string;
-	imageCredit?: string;
-	imageSourceUrl?: string;
-	imageLicense?: string;
-	imageLicenseUrl?: string;
 }
 
-const {
-	eyebrow,
-	title,
-	description,
-	imageSrc,
-	imageAlt,
-	imageCredit,
-	imageSourceUrl,
-	imageLicense,
-	imageLicenseUrl,
-} = Astro.props;
+const { eyebrow, title, description, imageSrc, imageAlt } = Astro.props;
 ---
 
 <section class="home-hero page-hero" aria-labelledby="page-title">
 	<img class="home-hero-photo" src={imageSrc} alt={imageAlt} fetchpriority="high" />
 	<div class="home-hero-shade" aria-hidden="true"></div>
-	{imageCredit && (
-		<p class="hero-photo-credit">
-			Photo {imageSourceUrl ? <a href={imageSourceUrl} target="_blank" rel="noreferrer">{imageCredit}</a> : imageCredit}
-			{imageLicense && (
-				<>
-					 · {imageLicenseUrl ? <a href={imageLicenseUrl} target="_blank" rel="noreferrer">{imageLicense}</a> : imageLicense}
-				</>
-			)}
-		</p>
-	)}
 	<div class="home-hero-content page-shell">
 		<p class="hero-location">{eyebrow}</p>
 		<h1 id="page-title">{title}</h1>
