@@ -5,10 +5,11 @@ gsap.registerPlugin(ScrollTrigger);
 
 const progressBar = document.querySelector(".scroll-progress-bar");
 const motion = gsap.matchMedia();
+const isHomePage = document.body.dataset.page === "home";
 
 motion.add("(prefers-reduced-motion: no-preference)", () => {
-	const homeHero = document.querySelector(".home-hero:not(.page-hero)");
-	const pageHero = document.querySelector(".page-hero");
+	const homeHero = isHomePage ? document.querySelector(".home-hero") : null;
+	const pageHero = isHomePage ? null : document.querySelector(".page-hero");
 
 	if (homeHero) {
 		const introItems = gsap.utils.toArray([
@@ -19,13 +20,14 @@ motion.add("(prefers-reduced-motion: no-preference)", () => {
 		].filter(Boolean));
 
 		if (introItems.length) {
-			gsap.from(introItems, {
-				y: 24,
-				autoAlpha: 0,
-				duration: 0.72,
-				stagger: 0.12,
-				ease: "power3.out",
-				clearProps: "all",
+			const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
+			introItems.forEach((element, index) => {
+				intro.from(element, {
+					y: 24,
+					autoAlpha: 0,
+					duration: 0.72,
+					clearProps: "all",
+				}, index === 0 ? 0 : "-=0.42");
 			});
 		}
 	}
