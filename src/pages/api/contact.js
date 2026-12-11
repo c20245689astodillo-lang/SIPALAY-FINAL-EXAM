@@ -73,19 +73,28 @@ export async function POST({ request }) {
 			text: `NEW VISITOR INQUIRY — SIPALAY GUIDE\n\nFrom: ${name}\nReply to: ${email}\n\nMESSAGE\n${message}\n\nReply directly to this email to answer the visitor.`,
 			html: `<!doctype html>
 <html lang="en">
-	<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head>
+	<head>
+		<meta charset="utf-8"><meta name="viewport" content="width=device-width">
+		<meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark">
+		<style>
+			@media (prefers-color-scheme: dark) {
+				.sipalay-brand { background-color:#173f46 !important; }
+				.sipalay-brand-name, .sipalay-brand-tagline { color:#fffdf8 !important; }
+			}
+		</style>
+	</head>
 	<body style="margin:0;background:#f3eee2;padding:0;color:#183d43;font-family:Arial,Helvetica,sans-serif;">
 		<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f3eee2;padding:26px 14px;">
 			<tr><td align="center">
 				<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:800px;background:#fffdf8;border:1px solid #d9ded5;border-radius:18px;overflow:hidden;">
-					<tr><td bgcolor="#173f46" style="padding:20px 32px;background:#173f46;">
+					<tr><td class="sipalay-brand" bgcolor="#173f46" style="padding:16px 32px;background:#173f46;">
 						<table role="presentation" cellspacing="0" cellpadding="0"><tr>
-							<td align="center" valign="middle" width="64" height="64" bgcolor="#173f46" style="width:64px;height:64px;border-radius:50%;background:#173f46;">
-								<img src="${logoUrl}" width="56" height="56" alt="Sipalay logo" style="display:block;width:56px;height:56px;border:0;">
+							<td align="center" valign="middle" width="48" height="48" bgcolor="#173f46" style="width:48px;height:48px;border-radius:50%;background:#173f46;">
+								<img src="${logoUrl}" width="42" height="42" alt="Sipalay logo" style="display:block;width:42px;height:42px;border:0;">
 							</td>
-							<td style="padding-left:15px;">
-								<p style="margin:0;color:#fffdf8;font-family:Georgia,'Times New Roman',serif;font-size:26px;font-weight:bold;">Sipalay</p>
-								<p style="margin:5px 0 0;color:#d9ded5;font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;">Coastal heritage guide</p>
+							<td style="padding-left:12px;">
+								<p class="sipalay-brand-name" style="margin:0;color:#fffdf8;font-family:Georgia,'Times New Roman',serif;font-size:21px;font-weight:bold;">Sipalay</p>
+								<p class="sipalay-brand-tagline" style="margin:4px 0 0;color:#fffdf8;font-size:9px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;">Coastal heritage guide</p>
 							</td>
 						</tr></table>
 					</td></tr>
