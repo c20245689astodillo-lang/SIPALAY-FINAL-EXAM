@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import kiteFestivalPhoto from "./images/burangoy-kite-festival.png";
 import sugarBeachPhoto from "./images/sugar-beach.jpg";
 import campomanesBayPhoto from "./images/campomanes-bay.jpg";
 import pasawayFestivalPhoto from "./images/pasaway-handurawan-festival.png";
@@ -9,26 +8,29 @@ const featuredHighlights = [
 	{
 		kind: "Coastal landmark",
 		title: "Sugar Beach",
-		text: "A west-facing shoreline in Barangay Nauhang, reached by a short boat crossing. Ask locally about current boat access and sea conditions.",
+		text: "A west-facing shoreline in Barangay Nauhang. Confirm the route to your accommodation before you set out.",
 		imageSrc: sugarBeachPhoto.src,
 		imageAlt: "Aerial view of Sugar Beach's sandy shoreline and green headland",
 		href: "/landmarks/",
+		linkText: "Explore the coast",
 	},
 	{
 		kind: "Nature & seascape",
 		title: "Campomanes Bay",
-		text: "A sheltered bay on Sipalay's coast, known for its marine scenery and nearby dive sites.",
+		text: "A sheltered bay on Sipalay's south coast. Ask local operators about current boat, dive, and sea conditions.",
 		imageSrc: campomanesBayPhoto.src,
 		imageAlt: "An outrigger boat on the water at Campomanes Bay",
 		href: "/landmarks/",
+		linkText: "Explore the bay",
 	},
 	{
 		kind: "Local celebration",
 		title: "Pasaway Handurawan Festival",
-		text: "A celebration of Sipalay's history and founding anniversary, with dance, costumes, and cultural events around December 20.",
+		text: "A celebration of Sipalay's history, held around December 20. Check the current city program before booking.",
 		imageSrc: pasawayFestivalPhoto.src,
 		imageAlt: "Dancers in colorful costumes at the Pasaway Handurawan Festival",
 		href: "/festivals/",
+		linkText: "See festival details",
 	},
 ];
 ---
@@ -38,15 +40,36 @@ const featuredHighlights = [
 	description="Discover Sipalay, the apple of the Sugar Island's eye, through coastal landmarks, local celebrations, and community stories."
 >
 	<section class="home-hero" aria-labelledby="home-title">
-		<img class="home-hero-photo" src={kiteFestivalPhoto.src} alt="" fetchpriority="high" />
+		<img class="home-hero-photo" src={sugarBeachPhoto.src} alt="" fetchpriority="high" />
 		<div class="home-hero-shade" aria-hidden="true"></div>
 		<div class="home-hero-content page-shell">
 			<p class="hero-location">Negros Occidental · Philippines</p>
 			<h1 id="home-title">A slower way to meet <em>Sipalay.</em></h1>
 			<p class="hero-tagline">Discover Sipalay, the apple of the Sugar Island's eye, through its coastal landmarks, local celebrations, and stories.</p>
-			<a class="button button-primary" href="/landmarks/">Explore Sipalay</a>
+			<div class="hero-actions">
+				<a class="button button-primary" href="/landmarks/">Explore places <span aria-hidden="true">→</span></a>
+				<a class="button button-secondary" href="/visit/">Plan your visit <span aria-hidden="true">↗</span></a>
+			</div>
 		</div>
 	</section>
+
+	<nav class="trip-shortcuts page-shell" aria-label="Start planning a trip to Sipalay">
+		<a href="/landmarks/">
+			<span class="card-number">01 · Find places</span>
+			<strong>Beaches, islands &amp; caves</strong>
+			<span>Explore six places and open the Google map.</span>
+		</a>
+		<a href="/festivals/">
+			<span class="card-number">02 · Find culture</span>
+			<strong>Festivals &amp; local life</strong>
+			<span>See four celebrations and check event details.</span>
+		</a>
+		<a href="/visit/">
+			<span class="card-number">03 · Make a plan</span>
+			<strong>Travel notes &amp; inquiries</strong>
+			<span>Review arrival tips and send a visitor question.</span>
+		</a>
+	</nav>
 
 	<section class="section" aria-labelledby="overview-title">
 		<div class="page-shell overview-layout reveal">
@@ -56,7 +79,7 @@ const featuredHighlights = [
 			</div>
 			<div class="overview-copy">
 				<p>Sipalay sits on the southwest coast of Negros Occidental, where beaches, bays, islands, and inland landscapes are part of everyday local life. The city's story also carries a copper-mining heritage that shaped its growth.</p>
-				<p>Festivals bring those stories into public view through dance, music, kites, and community gatherings. This guide introduces the places and traditions, then points visitors toward local sources for current access and event details.</p>
+				<p>Use this guide to choose places to visit, find their locations, and discover local celebrations. Routes, sea conditions, and event programs can change, so confirm the latest details with local hosts before you travel.</p>
 				<a class="text-link" href="/visit/">Plan a thoughtful visit <span aria-hidden="true">→</span></a>
 			</div>
 		</div>
@@ -81,7 +104,7 @@ const featuredHighlights = [
 							<span class="card-number">{String(index + 1).padStart(2, "0")} · {item.kind}</span>
 							<h3>{item.title}</h3>
 							<p>{item.text}</p>
-							<a class="reference-link" href={item.href}>Explore this guide <span aria-hidden="true">→</span></a>
+							<a class="reference-link" href={item.href}>{item.linkText} <span aria-hidden="true">→</span></a>
 						</div>
 					</article>
 				))}
@@ -93,8 +116,8 @@ const featuredHighlights = [
 		<div class="page-shell explore-panel reveal">
 			<div>
 				<span class="eyebrow">Keep exploring</span>
-				<h2 id="explore-title">Choose your next page.</h2>
-				<p>Go deeper into heritage places, cultural events, and practical visitor information.</p>
+				<h2 id="explore-title">Plan around the details.</h2>
+				<p>Check local access, sea conditions, and festival dates before you travel. The visitor guide gathers practical notes and gives you a way to send a question.</p>
 			</div>
 			<nav class="explore-links" aria-label="Explore the guide">
 				<a class="button button-secondary" href="/landmarks/">Heritage &amp; landmarks</a>

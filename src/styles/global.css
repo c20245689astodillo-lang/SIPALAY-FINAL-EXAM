@@ -354,6 +354,61 @@ textarea:focus-visible {
 	line-height: 1.6;
 }
 
+.hero-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.7rem;
+}
+
+.home-hero .button-secondary {
+	border-color: rgb(255 253 248 / 72%);
+	color: #fffdf8;
+}
+
+.home-hero .button-secondary:hover {
+	background: rgb(255 253 248 / 12%);
+}
+
+.trip-shortcuts {
+	position: relative;
+	z-index: 2;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0.85rem;
+	margin-top: -1.65rem;
+}
+
+.trip-shortcuts a {
+	display: grid;
+	gap: 0.42rem;
+	min-width: 0;
+	border: 1px solid var(--line);
+	border-radius: 17px;
+	background: var(--surface);
+	padding: 1.15rem 1.3rem;
+	box-shadow: 0 12px 32px rgba(23, 63, 70, 0.12);
+	text-decoration: none;
+	transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.trip-shortcuts a:hover {
+	transform: translateY(-3px);
+	box-shadow: var(--shadow);
+}
+
+.trip-shortcuts strong {
+	color: var(--ink);
+	font-family: var(--font-display);
+	font-size: 1.22rem;
+	font-weight: 500;
+}
+
+.trip-shortcuts a > span:last-child {
+	color: var(--muted);
+	font-size: 0.82rem;
+	line-height: 1.5;
+}
+
 .hero-photo-credit {
 	position: absolute;
 	right: 1.25rem;
@@ -948,6 +1003,27 @@ textarea:focus-visible {
 
 	.home-hero-content {
 		padding-block: 4.5rem 5.5rem;
+	}
+
+	.hero-actions .button {
+		min-height: 46px;
+		padding-inline: 0.9rem;
+		font-size: 0.82rem;
+	}
+
+	.trip-shortcuts {
+		grid-template-columns: 1fr;
+		gap: 0.55rem;
+		margin-top: -1rem;
+	}
+
+	.trip-shortcuts a {
+		gap: 0.3rem;
+		padding: 0.85rem 1rem;
+	}
+
+	.trip-shortcuts strong {
+		font-size: 1.1rem;
 	}
 
 	.hero-location {
