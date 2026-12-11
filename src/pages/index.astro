@@ -1,38 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { featuredHighlights } from "../data/featuredHighlights";
 import sugarBeachPhoto from "./images/sugar-beach.jpg";
-import campomanesBayPhoto from "./images/campomanes-bay.jpg";
-import pasawayFestivalPhoto from "./images/pasaway-handurawan-festival.png";
-
-const featuredHighlights = [
-	{
-		kind: "Coastal landmark",
-		title: "Sugar Beach",
-		text: "A west-facing shoreline in Barangay Nauhang. Confirm the route to your accommodation before you set out.",
-		imageSrc: sugarBeachPhoto.src,
-		imageAlt: "Aerial view of Sugar Beach's sandy shoreline and green headland",
-		href: "/landmarks/",
-		linkText: "Explore the coast",
-	},
-	{
-		kind: "Nature & seascape",
-		title: "Campomanes Bay",
-		text: "A sheltered bay on Sipalay's south coast. Ask local operators about current boat, dive, and sea conditions.",
-		imageSrc: campomanesBayPhoto.src,
-		imageAlt: "An outrigger boat on the water at Campomanes Bay",
-		href: "/landmarks/",
-		linkText: "Explore the bay",
-	},
-	{
-		kind: "Local celebration",
-		title: "Pasaway Handurawan Festival",
-		text: "A celebration of Sipalay's history, held around December 20. Check the current city program before booking.",
-		imageSrc: pasawayFestivalPhoto.src,
-		imageAlt: "Dancers in colorful costumes at the Pasaway Handurawan Festival",
-		href: "/festivals/",
-		linkText: "See festival details",
-	},
-];
 ---
 
 <BaseLayout

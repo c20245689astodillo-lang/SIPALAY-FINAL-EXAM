@@ -4,78 +4,8 @@ import LandmarkCard from "../components/LandmarkCard.astro";
 import PageHeader from "../components/PageHeader.astro";
 import Section from "../components/Section.astro";
 import sipalayHeroPhoto from "./images/sipalay-beach-paolobon140.jpg";
-import sugarBeachPhoto from "./images/sugar-beach.jpg";
-import campomanesBayPhoto from "./images/campomanes-bay.jpg";
-import puntaBalloPhoto from "./images/punta-ballo-beach.jpg";
-import mamaraCavePhoto from "./images/mamara-cave.jpg";
-import anajauanPhoto from "./images/anajauan-turtle-island.jpg";
-import tinagongDagatPhoto from "./images/tinagong-dagat.jpg";
 
-const mapSearch = (place: string) =>
-	`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${place}, Sipalay City, Negros Occidental, Philippines`)}`;
-
-const landmarks = [
-	{
-		name: "Sugar Beach",
-		category: "Coastal landmark",
-		location: "Barangay Nauhang (Langub side), northern Sipalay City.",
-		description: "A long, light-brown shoreline backed by palms and forested hills. Check the current beach access route and sea conditions with local hosts.",
-		imageSrc: sugarBeachPhoto.src,
-		imageAlt: "Aerial view of Sugar Beach and its long sandy shoreline in Sipalay",
-		mapUrl: mapSearch("Sugar Beach"),
-		sourceUrl: "https://www.pna.gov.ph/articles/1147646",
-	},
-	{
-		name: "Campomanes Bay",
-		category: "Bay & marine life",
-		location: "Barangay Maricalum on the southern Sipalay coast, within the Campomanes–Ballo Marine Reserve.",
-		description: "A sheltered coastal bay known for marine scenery and nearby dive sites. Follow local guidance for boat trips and water activities.",
-		imageSrc: campomanesBayPhoto.src,
-		imageAlt: "A local outrigger boat on the calm water of Campomanes Bay",
-		mapUrl: mapSearch("Campomanes Bay"),
-		sourceUrl: "https://www.tourism.gov.ph/sports/venues/campomanes-bay",
-	},
-	{
-		name: "Punta Ballo Beach",
-		category: "Beach & diving",
-		location: "Barangay 4, southwest coast of Sipalay City.",
-		description: "A palm-lined beach on Sipalay's southwest coast, with shallow water and boat access to nearby dive areas. Check local conditions before swimming or snorkeling.",
-		imageSrc: puntaBalloPhoto.src,
-		imageAlt: "Aerial view of the sandy, forest-backed shore at Punta Ballo Beach",
-		mapUrl: mapSearch("Punta Ballo Beach"),
-		sourceUrl: "https://negrosnowdaily.com/coastal-cleanup-in-sipalay/",
-	},
-	{
-		name: "Mamara Cave",
-		category: "Limestone cave",
-		location: "Barangay Mambaroto, inland from Sipalay City proper.",
-		description: "A limestone cave with stalactites and other rock formations. Water levels can change with the season, so arrange local guidance and check conditions before entering.",
-		imageSrc: mamaraCavePhoto.src,
-		imageAlt: "The limestone entrance to Mamara Cave, framed by ferns and native plants",
-		mapUrl: mapSearch("Mamara Cave"),
-		sourceUrl: "https://www.tripadvisor.com.ph/Attraction_Review-g651660-d4002554-Reviews-Mamara_Cave-Sipalay_Negros_Occidental_Negros_Island_Visayas.html",
-	},
-	{
-		name: "Anajauan (Turtle) Island",
-		category: "Island & reef",
-		location: "Off Sipalay's Cartagena coast; visitors reach the island by boat.",
-		description: "A small island reached by boat from Cartagena. Its shallow wreck and reef areas are best explored with local guidance and care for marine life.",
-		imageSrc: anajauanPhoto.src,
-		imageAlt: "A snorkeler passes through the coral-covered wreckage near Anajauan Island",
-		mapUrl: mapSearch("Anajauan Turtle Island Sipalay"),
-		sourceUrl: "https://www.tripadvisor.in/Attraction_Review-g651660-d3864899-Reviews-Anajauan_Turtle_Island-Sipalay_Negros_Occidental_Negros_Island_Visayas.html",
-	},
-	{
-		name: "Tinagong Dagat",
-		category: "Coastal hideaway",
-		location: "Sitio Latasan, Barangay 4, Sipalay City.",
-		description: "A sheltered resort landscape of small green islets, bridges, and calm water. Confirm current access and visitor arrangements with the resort before traveling.",
-		imageSrc: tinagongDagatPhoto.src,
-		imageAlt: "Aerial view of Tinagong Dagat's small green islands and shallow water",
-		mapUrl: mapSearch("Tinagong Dagat Sipalay"),
-		sourceUrl: "https://www.tripzilla.ph/tinagong-dagat-negros-occidental/11517",
-	},
-];
+import { landmarks } from "../data/landmarks";
 ---
 
 <BaseLayout

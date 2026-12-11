@@ -5,7 +5,7 @@ A multi-page cultural heritage and local visitor guide to Sipalay City, Negros O
 ## Pages
 
 - `/` — Destination introduction, overview, and three featured highlights.
-- `/landmarks/` — Six landmarks, an OpenStreetMap view of Sipalay, and individual map links.
+- `/landmarks/` — Six landmarks, a Google Map of Sipalay, and individual map links.
 - `/festivals/` — Four festivals and visitor etiquette guidance.
 - `/visit/` — Practical travel information and the visitor inquiry form.
 - `/thanks/` and `/error/` — Contact form response pages.
@@ -69,4 +69,10 @@ The landmark and festival cards use local photographs in `src/pages/images/`, wi
 The project includes the Astro Vercel adapter for the server-side contact endpoint. Connect this repository to Vercel, set the two environment variables above, and deploy. The static pages are built with `npm run build`.
 
 - Repository: [SIPALAY-FINAL-EXAM](https://github.com/c20245689astodillo-lang/SIPALAY-FINAL-EXAM)
-- Live Vercel site: add the deployment URL after the project is deployed.
+- Live Vercel site: [sipalaycity-eta.vercel.app](https://sipalaycity-eta.vercel.app/)
+
+## Project structure
+
+- Reusable layouts and page components are in `src/layouts/` and `src/components/`.
+- Landmark, festival, and home highlight arrays are in `src/data/`.
+- Local photos are stored in `src/pages/images/`.

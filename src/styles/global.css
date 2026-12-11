@@ -777,6 +777,10 @@ textarea:focus-visible {
 	padding-block: clamp(1rem, 2.5vh, 2rem);
 }
 
+.message-result--success {
+	background: var(--surface-soft);
+}
+
 .message-result-card {
 	display: grid;
 	grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
@@ -943,7 +947,7 @@ textarea:focus-visible {
 	max-width: none;
 	margin-inline: 0;
 	padding-inline: max(1rem, calc((100vw - 1180px) / 2));
-	background: #fffdf8;
+	background: var(--surface-soft);
 }
 
 .dark .message-result--success .message-result-card--success {

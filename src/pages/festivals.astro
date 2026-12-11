@@ -3,53 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import FestivalCard from "../components/FestivalCard.astro";
 import PageHeader from "../components/PageHeader.astro";
 import Section from "../components/Section.astro";
-import pasawayFestivalPhoto from "./images/pasaway-handurawan-festival.png";
-import kiteFestivalPhoto from "./images/burangoy-kite-festival.png";
-import fishtivalPhoto from "./images/barongoy-fishtival.jpg";
-import sakaraFestivalPhoto from "./images/sakara-festival-gil-montilla.jpg";
-
-const festivals = [
-	{
-		name: "Pasaway Handurawan Festival",
-		season: "December 20",
-		location: "Sipalay City Gym in the city proper was a recent dance-competition venue; check this year's program for current venues.",
-		description: "Sipalay's founding celebration brings street and arena dance, colorful costumes, and local stories to the city. The festival is held around December 20.",
-		imageSrc: pasawayFestivalPhoto.src,
-		imageAlt: "Pasaway Handurawan dancers in bright yellow, green, and orange costumes",
-		sourceUrl: "https://ldr.senate.gov.ph/executive-issuance/proclamation-no-746-s-2024",
-		sourceLabel: "Founding-anniversary proclamation",
-	},
-	{
-		name: "Burangoy Tourism Kite Festival",
-		season: "Charter anniversary season",
-		location: "Poblacion Beach, Barangay II, Sipalay City.",
-		description: "Kite makers and flyers gather for displays and competitions with burador, or traditional kites. Check the city announcement for current dates and activities.",
-		imageSrc: kiteFestivalPhoto.src,
-		imageAlt: "Colorful kites flying above the palm-lined coast during Sipalay's Burangoy Kite Festival",
-		sourceUrl: "https://visayandailystar.com/kite-fest-and-fishtival-in-sipalay/",
-		sourceLabel: "Kite festival venue and coverage",
-	},
-	{
-		name: "Barongoy Fishtival",
-		season: "Charter anniversary season",
-		location: "Pana-on, Barangay II, Sipalay City.",
-		description: "A coastal celebration centered on barongoy (flying fish) and the local fishing community. Recent programs included community grilling, boat races, and a fluvial parade.",
-		imageSrc: fishtivalPhoto.src,
-		imageAlt: "Visitors grilling fish together during Sipalay's Barongoy Fishtival",
-		sourceUrl: "https://visayandailystar.com/kite-fest-and-fishtival-in-sipalay/",
-		sourceLabel: "Fishtival venue and coverage",
-	},
-	{
-		name: "Sakara Festival",
-		location: "Barangay Gil Montilla, Sipalay City. The 2023 dance competition featured groups from Purok Mani and Purok Saging.",
-		season: "Barangay fiesta",
-		description: "A barangay celebration featuring neighborhood dance performances. A recorded 2023 competition documents the festival in Gil Montilla; check with local organizers for current dates and activities.",
-		imageSrc: sakaraFestivalPhoto.src,
-		imageAlt: "Dance performance at Sakara Festival 2023 in Barangay Gil Montilla, Sipalay",
-		sourceUrl: "https://www.youtube.com/watch?v=RsK6g6XNPHM",
-		sourceLabel: "Watch the 2023 Sakara Festival performance",
-	},
-];
+import { festivals } from "../data/festivals";
 ---
 
 <BaseLayout
@@ -60,8 +14,8 @@ const festivals = [
 		eyebrow="Dance, kites, food, and barangay fiestas"
 		title="Festivals & cultural calendar"
 		description="Sipalay's celebrations bring local history, coastal traditions, and creativity into public life."
-		imageSrc={pasawayFestivalPhoto.src}
-		imageAlt="A cultural dance performance at Sipalay's Pasaway Handurawan Festival"
+		imageSrc={festivals[0].imageSrc}
+		imageAlt={festivals[0].imageAlt}
 	/>
 
 	<Section
