@@ -16,7 +16,7 @@ motion.add("(prefers-reduced-motion: no-preference)", () => {
 			homeHero.querySelector(".hero-location"),
 			homeHero.querySelector("h1"),
 			homeHero.querySelector(".hero-tagline"),
-			homeHero.querySelector(".button"),
+			...homeHero.querySelectorAll(".hero-actions .button"),
 		].filter(Boolean));
 
 		if (introItems.length) {
@@ -51,7 +51,37 @@ motion.add("(prefers-reduced-motion: no-preference)", () => {
 		}
 	}
 
-	gsap.utils.toArray(".reveal").forEach((element) => {
+	const cardGroupSelector = ".trip-shortcuts, .card-grid, .content-grid, .tip-grid, .info-grid";
+	const groupedCards = new Set();
+
+	gsap.utils.toArray(cardGroupSelector).forEach((group) => {
+		const cards = Array.from(group.children);
+		cards.forEach((card) => groupedCards.add(card));
+
+		if (!cards.length) return;
+
+		gsap.fromTo(
+			cards,
+			{ autoAlpha: 0, y: 30, scale: 0.975 },
+			{
+				autoAlpha: 1,
+				y: 0,
+				scale: 1,
+				duration: 0.72,
+				stagger: 0.12,
+				ease: "power3.out",
+				clearProps: "transform,opacity,visibility",
+				scrollTrigger: {
+					trigger: group,
+					start: "top 86%",
+					toggleActions: "play none none reverse",
+					invalidateOnRefresh: true,
+				},
+			},
+		);
+	});
+
+	gsap.utils.toArray(".reveal").filter((element) => !groupedCards.has(element)).forEach((element) => {
 		gsap.fromTo(
 			element,
 			{ autoAlpha: 0, y: 24 },
@@ -60,6 +90,7 @@ motion.add("(prefers-reduced-motion: no-preference)", () => {
 				y: 0,
 				duration: 0.62,
 				ease: "power2.out",
+				clearProps: "transform,opacity,visibility",
 				scrollTrigger: {
 					trigger: element,
 					start: "top 88%",
