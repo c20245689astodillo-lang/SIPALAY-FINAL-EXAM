@@ -5,8 +5,6 @@ interface Festival {
 	description: string;
 	imageSrc?: string;
 	imageAlt?: string;
-	imageCredit?: string;
-	imageSourceUrl?: string;
 	sourceUrl?: string;
 	sourceLabel?: string;
 }
@@ -23,12 +21,6 @@ const { festival, index } = Astro.props;
 	{festival.imageSrc && (
 		<figure class="card-image">
 			<img src={festival.imageSrc} alt={festival.imageAlt ?? ""} loading="lazy" />
-			{festival.imageCredit && festival.imageSourceUrl && (
-				<figcaption>
-					Photo <a href={festival.imageSourceUrl} target="_blank" rel="noreferrer">{festival.imageCredit}</a> ·
-					<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>
-				</figcaption>
-			)}
 		</figure>
 	)}
 	<div class="card-copy">

@@ -1,31 +1,34 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import kiteFestivalPhoto from "./images/burangoy-kite-festival.png";
-
-const mapsSearch = (place: string) =>
-	`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${place}, Sipalay City, Negros Occidental, Philippines`)}`;
+import sugarBeachPhoto from "./images/sugar-beach.jpg";
+import campomanesBayPhoto from "./images/campomanes-bay.jpg";
+import pasawayFestivalPhoto from "./images/pasaway-handurawan-festival.png";
 
 const featuredHighlights = [
 	{
 		kind: "Coastal landmark",
 		title: "Sugar Beach",
 		text: "A west-facing shoreline in Barangay Nauhang, reached by a short boat crossing. Ask locally about current boat access and sea conditions.",
+		imageSrc: sugarBeachPhoto.src,
+		imageAlt: "Aerial view of Sugar Beach's sandy shoreline and green headland",
 		href: "/landmarks/",
-		mapUrl: mapsSearch("Sugar Beach"),
 	},
 	{
 		kind: "Nature & seascape",
 		title: "Campomanes Bay",
 		text: "A sheltered bay on Sipalay's coast, known for its marine scenery and nearby dive sites.",
+		imageSrc: campomanesBayPhoto.src,
+		imageAlt: "An outrigger boat on the water at Campomanes Bay",
 		href: "/landmarks/",
-		mapUrl: mapsSearch("Campomanes Bay"),
 	},
 	{
 		kind: "Local celebration",
 		title: "Pasaway Handurawan Festival",
 		text: "A celebration of Sipalay's history and founding anniversary, with dance, costumes, and cultural events around December 20.",
+		imageSrc: pasawayFestivalPhoto.src,
+		imageAlt: "Dancers in colorful costumes at the Pasaway Handurawan Festival",
 		href: "/festivals/",
-		mapUrl: "https://sipalaycity.gov.ph/",
 	},
 ];
 ---
@@ -71,12 +74,14 @@ const featuredHighlights = [
 			<div class="card-grid">
 				{featuredHighlights.map((item, index) => (
 					<article class="content-card highlight-card">
-						<span class="card-number">{String(index + 1).padStart(2, "0")} · {item.kind}</span>
-						<h3>{item.title}</h3>
-						<p>{item.text}</p>
-						<div class="card-links">
+						<figure class="card-image">
+							<img src={item.imageSrc} alt={item.imageAlt} loading="lazy" />
+						</figure>
+						<div class="card-copy">
+							<span class="card-number">{String(index + 1).padStart(2, "0")} · {item.kind}</span>
+							<h3>{item.title}</h3>
+							<p>{item.text}</p>
 							<a class="reference-link" href={item.href}>Explore this guide <span aria-hidden="true">→</span></a>
-							<a class="reference-link" href={item.mapUrl} target="_blank" rel="noreferrer">Map <span aria-hidden="true">↗</span></a>
 						</div>
 					</article>
 				))}

@@ -1,81 +1,69 @@
----
 import BaseLayout from "../layouts/BaseLayout.astro";
 import FestivalCard from "../components/FestivalCard.astro";
 import PageHeader from "../components/PageHeader.astro";
 import Section from "../components/Section.astro";
-import kiteFestivalPhoto from "./images/burangoy-kite-festival.png";
 import pasawayFestivalPhoto from "./images/pasaway-handurawan-festival.png";
-import sipalayBeachPhoto from "./images/sipalay-beach-paolobon140.jpg";
-import pumpBoatPhoto from "./images/sipalay-pump-boat-thetalltexan.jpg";
-
-const tripadvisor = "https://www.tripadvisor.com.ph/Attractions-g651660-Activities-Sipalay_Negros_Occidental_Negros_Island_Visayas.html";
-const ccBySa = "https://creativecommons.org/licenses/by-sa/4.0/";
+import kiteFestivalPhoto from "./images/burangoy-kite-festival.png";
+import fishtivalPhoto from "./images/barongoy-fishtival.jpg";
+import artsFestivalPhoto from "./images/sipalay-arts-festival.jpg";
 
 const festivals = [
 	{
 		name: "Pasaway Handurawan Festival",
-		season: "Around December 20",
-		description: "Held with Sipalay's founding anniversary, the festival celebrates the city's story through street and arena dance, cultural shows, and costumes that draw on local heritage, including copper mining. The name Handurawan refers to remembering or reminiscing.",
+		season: "December 20",
+		description: "Sipalay's founding anniversary celebration brings street and arena dance, colorful costumes, and local stories to the city. The annual festival is observed around December 20.",
 		imageSrc: pasawayFestivalPhoto.src,
-		imageAlt: "Pasaway Handurawan Festival dancers perform in bright yellow, green, and orange costumes",
+		imageAlt: "Pasaway Handurawan dancers in bright yellow, green, and orange costumes",
 		sourceUrl: "https://ldr.senate.gov.ph/subject/pasaway-handurawan-festival",
-		sourceLabel: "Festival proclamations",
+		sourceLabel: "Festival information",
 	},
 	{
 		name: "Burangoy Tourism Kite Festival",
-		season: "Dates announced by the city",
-		description: "A coastal festival of kite-making, displays, parades, and flying. Burador means kite, while barongoy refers to flying fish; both traditions are part of the festival's local identity.",
+		season: "March",
+		description: "Kite makers and flyers gather on the coast for a celebration of burador, or traditional kites, including displays and flying competitions. Dates are announced by the city.",
 		imageSrc: kiteFestivalPhoto.src,
-		imageAlt: "Colorful kites fly over a palm-lined Sipalay beach during the Burangoy Kite Festival",
-		sourceUrl: "https://sipalaycity.gov.ph/",
-		sourceLabel: "Sipalay City LGU updates",
-	},
-	{
-		name: "Paanod Music and Arts Festival",
-		season: "February",
-		description: "A music and arts gathering associated with Sugar Beach. Check with local organizers for the current program, venue details, and dates before planning a visit.",
-		imageSrc: sipalayBeachPhoto.src,
-		imageAlt: "A sandy Sipalay beach with boats and low green hills",
-		imageCredit: "Paolobon140",
-		imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Sipalay_Beach_(Negros_Occidental,_Philippines).jpg",
-		imageLicense: "CC BY-SA 4.0",
-		imageLicenseUrl: ccBySa,
-		sourceUrl: tripadvisor,
-		sourceLabel: "Sipalay visitor information",
+		imageAlt: "Colorful kites flying above the palm-lined coast during Sipalay's Burangoy Kite Festival",
+		sourceUrl: "https://www.sunstar.com.ph/bacolod/sipalay-unveils-kite-fest-guide",
+		sourceLabel: "Kite festival details",
 	},
 	{
 		name: "Barongoy Fishtival",
 		season: "Charter anniversary season",
-		description: "A community celebration connected to Sipalay's coastal life and flying-fish traditions. The program can change each year, so follow current city announcements.",
-		imageSrc: pumpBoatPhoto.src,
-		imageAlt: "A local pump boat on the water at Sipalay",
-		imageCredit: "TheTallTexan",
-		imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Pump_boat_in_Sipalay.jpg",
-		imageLicense: "CC BY-SA 4.0",
-		imageLicenseUrl: ccBySa,
+		description: "A celebration of Sipalay's coastal fishing traditions, featuring a community grill of freshly caught barongoy (flying fish), boat races, and a fluvial parade.",
+		imageSrc: fishtivalPhoto.src,
+		imageAlt: "Sipalay residents grilling freshly caught barongoy fish together at the Fishtival",
 		sourceUrl: "https://visayandailystar.com/kite-fest-and-fishtival-in-sipalay/",
-		sourceLabel: "Read about the Fishtival",
+		sourceLabel: "Fishtival coverage",
+	},
+	{
+		name: "Emagina Arts Fest",
+		season: "February–March",
+		description: "Sipalay's city arts program showcases local artists through costume, body-painting, and kite-painting activities, with Adlaw sang Taliambong among its public events.",
+		imageSrc: artsFestivalPhoto.src,
+		imageAlt: "A Sipalay performer models a colorful handmade costume at the Adlaw sang Taliambong arts showcase",
+		sourceUrl: "https://www.sunstar.com.ph/bacolod/adlaw-sang-taliambong",
+		sourceLabel: "Arts festival coverage",
 	},
 ];
 ---
 
 <BaseLayout
 	title="Festivals & Cultural Calendar"
-	description="Learn about Sipalay City's Pasaway Handurawan Festival, Burangoy Kite Festival, Paanod Music and Arts Festival, and Barongoy Fishtival."
+	description="Explore four Sipalay City festivals and cultural events through photographs and visitor tips."
 >
 	<PageHeader
-		eyebrow="Dance, music, and coastal traditions"
+		eyebrow="Dance, kites, food, and local art"
 		title="Festivals & cultural calendar"
-		description="Sipalay's celebrations bring local history, creativity, and community life into the streets and along the shore."
+		description="Sipalay's celebrations bring local history, coastal traditions, and creativity into public life."
 		imageSrc={pasawayFestivalPhoto.src}
-		imageAlt="A cultural dance performance at the Pasaway Handurawan Festival"
+		imageAlt="A cultural dance performance at Sipalay's Pasaway Handurawan Festival"
 	/>
 
 	<Section
 		id="festival-calendar"
 		eyebrow="Gather through the year"
-		title="A calendar of local celebrations."
-		description="Dates and event programs can change. Confirm current details with Sipalay City before traveling for a festival."
+		title="Four local celebrations."
+		description="Dates and programs can change. Confirm current details with Sipalay City before traveling for an event."
 	>
 		<div class="content-grid festival-grid">
 			{festivals.map((festival, index) => <FestivalCard festival={festival} index={index} />)}
@@ -93,7 +81,7 @@ const festivals = [
 			<article class="tip-card">
 				<span class="card-number">01 · COMMUNITY</span>
 				<h3>Follow local guidance</h3>
-				<p>Respect event staff, residents, barriers, and instructions from organizers, especially around stages and parade routes.</p>
+				<p>Respect event staff, residents, barriers, and organizer instructions, especially around stages and parade routes.</p>
 			</article>
 			<article class="tip-card">
 				<span class="card-number">02 · PHOTOGRAPHY</span>
@@ -103,12 +91,12 @@ const festivals = [
 			<article class="tip-card">
 				<span class="card-number">03 · THE COAST</span>
 				<h3>Leave the shore clean</h3>
-				<p>Bring reusable water containers when practical, take your litter with you, and avoid disturbing wildlife or reef areas.</p>
+				<p>Take your litter with you and avoid disturbing wildlife or reef areas.</p>
 			</article>
 			<article class="tip-card">
 				<span class="card-number">04 · PLANNING</span>
 				<h3>Check dates before booking</h3>
-				<p>Look for the latest city announcement. Festival schedules, transport, and beach access can vary from year to year.</p>
+				<p>Look for the latest city announcement because schedules and transport can vary each year.</p>
 			</article>
 		</div>
 	</Section>

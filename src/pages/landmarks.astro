@@ -1,156 +1,86 @@
----
 import BaseLayout from "../layouts/BaseLayout.astro";
 import LandmarkCard from "../components/LandmarkCard.astro";
 import PageHeader from "../components/PageHeader.astro";
 import Section from "../components/Section.astro";
-import sipalayBeachPhoto from "./images/sipalay-beach-paolobon140.jpg";
-import publicBeachPhoto from "./images/sipalay-public-beach-racqueltm.jpg";
-import hiddenOceanPhoto from "./images/sipalay-hidden-ocean-shein25.jpg";
-import pumpBoatPhoto from "./images/sipalay-pump-boat-thetalltexan.jpg";
-import minesPhoto from "./images/sipalay-mines-angeliquelayer77.jpg";
-import mangrovePhoto from "./images/sipalay-mangrove-islet-armusaofficial.jpg";
+import sipalayHeroPhoto from "./images/sipalay-beach-paolobon140.jpg";
+import sugarBeachPhoto from "./images/sugar-beach.jpg";
+import campomanesBayPhoto from "./images/campomanes-bay.jpg";
+import puntaBalloPhoto from "./images/punta-ballo-beach.jpg";
+import wreckPhoto from "./images/mv-guimaras-juliens-wreck.webp";
+import anajauanPhoto from "./images/anajauan-turtle-island.jpg";
+import tinagongDagatPhoto from "./images/tinagong-dagat.jpg";
 
-const tripadvisor = "https://www.tripadvisor.com.ph/Attractions-g651660-Activities-Sipalay_Negros_Occidental_Negros_Island_Visayas.html";
 const mapSearch = (place: string) =>
 	`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${place}, Sipalay City, Negros Occidental, Philippines`)}`;
-const commons = "https://commons.wikimedia.org/wiki/File:";
-const ccBySa = "https://creativecommons.org/licenses/by-sa/4.0/";
 
 const landmarks = [
 	{
 		name: "Sugar Beach",
-		category: "Beach & coastal life",
-		description: "A long shoreline in Barangay Nauhang known for its sugar-colored sand. Visitors cross the river by boat to reach the beach; confirm current arrangements with local hosts.",
-		imageSrc: sipalayBeachPhoto.src,
-		imageAlt: "A wide sandy beach with boats and green hills along the Sipalay coast",
-		imageCredit: "Paolobon140",
-		imageSourceUrl: `${commons}Sipalay_Beach_(Negros_Occidental,_Philippines).jpg`,
-		imageLicense: "CC BY-SA 4.0",
-		imageLicenseUrl: ccBySa,
+		category: "Coastal landmark",
+		description: "A long, sandy shoreline in Barangay Nauhang, framed by palms and forested hills. Ask local hosts about current boat access and sea conditions.",
+		imageSrc: sugarBeachPhoto.src,
+		imageAlt: "Aerial view of Sugar Beach and its long sandy shoreline in Sipalay",
 		mapUrl: mapSearch("Sugar Beach"),
-		sourceUrl: tripadvisor,
+		sourceUrl: "https://www.thepoortraveler.net/2018/03/sipalay-beach-resort-pool-view/",
 	},
 	{
 		name: "Campomanes Bay",
-		category: "Bay & marine heritage",
-		description: "A coastal bay south of the city with clear water, limestone scenery, and nearby reef and wreck dive sites. Follow local guidance for marine activities.",
-		imageSrc: pumpBoatPhoto.src,
-		imageAlt: "A pump boat on the water at Sipalay, seen from Perth Paradise Resort",
-		imageCredit: "TheTallTexan",
-		imageSourceUrl: `${commons}Pump_boat_in_Sipalay.jpg`,
-		imageLicense: "CC BY-SA 4.0",
-		imageLicenseUrl: ccBySa,
+		category: "Bay & marine life",
+		description: "A sheltered coastal bay known for marine scenery and nearby dive sites. Follow local guidance for boat trips and water activities.",
+		imageSrc: campomanesBayPhoto.src,
+		imageAlt: "A local outrigger boat on the calm water of Campomanes Bay",
 		mapUrl: mapSearch("Campomanes Bay"),
-		sourceUrl: "https://www.tourism.gov.ph/sports/venues/campomanes-bay",
+		sourceUrl: "https://sipalaycity.gov.ph/campomanes-bay/",
 	},
 	{
 		name: "Punta Ballo Beach",
-		category: "Coastline",
-		description: "A beach and coastal community on Sipalay's southwest shore. Ask local guides about current swimming, snorkeling, and dive conditions.",
-		imageSrc: publicBeachPhoto.src,
-		imageAlt: "The sandy shore at Sipalay's public beach",
-		imageCredit: "RacquelTM",
-		imageSourceUrl: `${commons}SipalayBeach.jpg`,
-		imageLicense: "CC BY-SA 4.0",
-		imageLicenseUrl: ccBySa,
+		category: "Beach & diving",
+		description: "A palm-lined beach on Sipalay's southwest coast, with shallow water and boat access to nearby dive areas. Check local conditions before swimming or snorkeling.",
+		imageSrc: puntaBalloPhoto.src,
+		imageAlt: "Aerial view of the sandy, forest-backed shore at Punta Ballo Beach",
 		mapUrl: mapSearch("Punta Ballo Beach"),
-		sourceUrl: tripadvisor,
+		sourceUrl: "https://www.thepoortraveler.net/2018/03/sipalay-beach-resort-pool-view/",
 	},
 	{
 		name: "M/V Guimaras (Julien's Wreck)",
 		category: "Underwater heritage",
-		description: "An offshore wreck site listed among Sipalay's attractions. Access is by boat with a qualified local dive or snorkeling operator.",
-		imageSrc: pumpBoatPhoto.src,
-		imageAlt: "A local pump boat on Sipalay's coastal water",
-		imageCredit: "TheTallTexan",
-		imageSourceUrl: `${commons}Pump_boat_in_Sipalay.jpg`,
-		imageLicense: "CC BY-SA 4.0",
-		imageLicenseUrl: ccBySa,
+		description: "An offshore cargo shipwreck with coral growth, visited by divers and snorkelers with qualified local operators.",
+		imageSrc: wreckPhoto.src,
+		imageAlt: "The coral-covered remains of M/V Guimaras beneath Sipalay's clear water",
 		mapUrl: mapSearch("M/V Guimaras Julien's Wreck Sipalay"),
-		sourceUrl: tripadvisor,
+		sourceUrl: "https://www.trip.com/travel-guide/attraction/western-visayas/m-v-guimaras-58353420/",
 	},
 	{
 		name: "Anajauan (Turtle) Island",
-		category: "Island & nature",
-		description: "A small island north of the city, reached by boat. Check with local boat operators about access, weather, and rules for wildlife and shore visits.",
-		imageSrc: mangrovePhoto.src,
-		imageAlt: "A mangrove islet in Barangay Cayhagan, Sipalay City",
-		imageCredit: "Armusaofficial",
-		imageSourceUrl: `${commons}Mangrove_Islet.jpg`,
-		imageLicense: "CC BY-SA 4.0",
-		imageLicenseUrl: ccBySa,
+		category: "Island & reef",
+		description: "A small island reached by boat from Cartagena. Its shallow wreck and reef areas are best explored with local guidance and care for marine life.",
+		imageSrc: anajauanPhoto.src,
+		imageAlt: "A snorkeler passes through the coral-covered wreckage near Anajauan Island",
 		mapUrl: mapSearch("Anajauan Turtle Island Sipalay"),
-		sourceUrl: tripadvisor,
+		sourceUrl: "https://www.tripadvisor.in/Attraction_Review-g651660-d3864899-Reviews-Anajauan_Turtle_Island-Sipalay_Negros_Occidental_Negros_Island_Visayas.html",
 	},
 	{
 		name: "Tinagong Dagat",
-		category: "Hidden waters",
-		description: "A distinctive island and coastal hideaway whose name means hidden sea. Check local access and boat arrangements before setting out.",
-		imageSrc: hiddenOceanPhoto.src,
-		imageAlt: "Ocean water and a bamboo shore structure in Sipalay's hidden-water landscape",
-		imageCredit: "Shein25",
-		imageSourceUrl: `${commons}Amazing_view_in_hidden_ocean.jpg`,
-		imageLicense: "CC BY-SA 4.0",
-		imageLicenseUrl: ccBySa,
-		mapUrl: mapSearch("Tinagong Dagat Island Resort"),
-		sourceUrl: "https://commons.wikimedia.org/wiki/Category:Sipalay",
-	},
-	{
-		name: "Mamara Cave",
-		category: "Cave & nature",
-		description: "A limestone cave with natural rock formations. Water levels and safe access can change with the season, so arrange local guidance before visiting.",
-		imageSrc: hiddenOceanPhoto.src,
-		imageAlt: "A coastal water view in Sipalay",
-		imageCredit: "Shein25",
-		imageSourceUrl: `${commons}Amazing_view_in_hidden_ocean.jpg`,
-		imageLicense: "CC BY-SA 4.0",
-		imageLicenseUrl: ccBySa,
-		mapUrl: mapSearch("Mamara Cave Sipalay"),
-		sourceUrl: tripadvisor,
-	},
-	{
-		name: "Malinab Lagoon",
-		category: "Freshwater landscape",
-		description: "A quiet body of water in Sipalay's inland landscape. Ask local residents about the route and current site conditions before traveling.",
-		imageSrc: mangrovePhoto.src,
-		imageAlt: "A mangrove islet in Sipalay's coastal waters",
-		imageCredit: "Armusaofficial",
-		imageSourceUrl: `${commons}Mangrove_Islet.jpg`,
-		imageLicense: "CC BY-SA 4.0",
-		imageLicenseUrl: ccBySa,
-		mapUrl: mapSearch("Malinab Lagoon Sipalay"),
-		sourceUrl: tripadvisor,
-	},
-	{
-		name: "Copper Mining Heritage",
-		category: "Local history",
-		description: "Copper mining is an important part of Sipalay's modern history and helped shape the city's growth. Learn about the changing relationship between work, land, and coastal life.",
-		imageSrc: minesPhoto.src,
-		imageAlt: "The former mining site and industrial ruins in Sipalay",
-		imageCredit: "Angeliquelayer77",
-		imageSourceUrl: `${commons}Sipalay_Mines.jpg`,
-		imageLicense: "CC BY-SA 4.0",
-		imageLicenseUrl: ccBySa,
-		mapUrl: mapSearch("Sipalay Mines"),
-		sourceUrl: "https://sipalaycity.gov.ph/",
+		category: "Coastal hideaway",
+		description: "A cluster of green islets and clear shallows along Sipalay's coast. Check access, boat arrangements, and current conditions with local operators.",
+		imageSrc: tinagongDagatPhoto.src,
+		imageAlt: "Aerial view of Tinagong Dagat's small green islands and shallow water",
+		mapUrl: mapSearch("Tinagong Dagat Sipalay"),
+		sourceUrl: "https://www.thepoortraveler.net/2018/03/sipalay-beach-resort-pool-view/",
 	},
 ];
 ---
 
 <BaseLayout
 	title="Heritage & Landmarks"
-	description="Explore Sipalay City's beaches, bays, islands, caves, reefs, and copper-mining heritage."
+	description="Explore six coastal landmarks and natural places around Sipalay City."
 >
 	<PageHeader
 		eyebrow="Places, coastlines, and memory"
 		title="Heritage & landmarks"
-		description="From the shore to inland landscapes, explore the natural places and local history that shape Sipalay City."
-		imageSrc={sipalayBeachPhoto.src}
-		imageAlt="A wide Sipalay shoreline with local fishing boats and green hills"
-		imageCredit="Paolobon140"
-		imageSourceUrl={`${commons}Sipalay_Beach_(Negros_Occidental,_Philippines).jpg`}
-		imageLicense="CC BY-SA 4.0"
-		imageLicenseUrl={ccBySa}
+		description="From quiet beaches to an underwater wreck, explore the places that shape Sipalay City's coastal story."
+		imageSrc={sipalayHeroPhoto.src}
+		imageAlt="A wide shoreline with boats and green hills along Sipalay's coast"
 	/>
 
 	<Section
@@ -176,8 +106,8 @@ const landmarks = [
 		id="landmark-catalog"
 		variant="tinted"
 		eyebrow="Explore the city"
-		title="Coast, islands, and stories."
-		description="These visitor-listed places represent Sipalay's coastal landscapes and heritage. Confirm access and conditions locally before a trip."
+		title="Six places to start."
+		description="Check current access and conditions locally before traveling to any beach, island, or marine site."
 	>
 		<div class="content-grid landmark-grid">
 			{landmarks.map((landmark, index) => <LandmarkCard landmark={landmark} index={index} />)}
