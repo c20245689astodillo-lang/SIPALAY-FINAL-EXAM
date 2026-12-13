@@ -1,5 +1,6 @@
 import { Resend } from "resend";
 import { CONTACT_TO_EMAIL, RESEND_API_KEY } from "astro:env/server";
+import sipalayLogoDataUrl from "../../assets/sipalay-header-mark.png?inline";
 
 export const prerender = false;
 
@@ -64,13 +65,19 @@ export async function POST({ request }) {
 		const safeName = escapeHtml(name);
 		const safeEmail = escapeHtml(email);
 		const safeMessage = escapeHtml(message).replace(/\r\n|\r|\n/g, "<br>");
-		const logoUrl = new URL("/sipalay-header-mark.png", request.url).toString();
+		const logoContent = Buffer.from(sipalayLogoDataUrl.split(",")[1], "base64");
 		const { error } = await resend.emails.send({
 			from: "Sipalay Visitor Guide <onboarding@resend.dev>",
 			to: [CONTACT_TO_EMAIL],
 			replyTo: email,
 			subject: "New visitor inquiry — Sipalay Guide",
 			text: `NEW VISITOR INQUIRY — SIPALAY GUIDE\n\nFrom: ${name}\nReply to: ${email}\n\nMESSAGE\n${message}`,
+			attachments: [{
+				filename: "sipalay-header-mark.png",
+				content: logoContent,
+				contentType: "image/png",
+				contentId: "sipalay-mark",
+			}],
 			html: `<!doctype html>
 <html lang="en">
 	<head>
@@ -83,14 +90,14 @@ export async function POST({ request }) {
 			}
 		</style>
 	</head>
-	<body style="margin:0;background:#f3eee2;padding:0;color:#183d43;font-family:Arial,Helvetica,sans-serif;">
+	<body style="margin:0;background:#f3eee2;padding:0;color:#fffdf8;font-family:Arial,Helvetica,sans-serif;">
 		<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f3eee2;padding:26px 14px;">
 			<tr><td align="center">
-				<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:800px;background:#fffdf8;border:1px solid #d9ded5;border-radius:18px;overflow:hidden;">
-					<tr><td class="sipalay-brand" bgcolor="#173f46" style="background:#173f46;border-top:4px solid #e9b76f;padding:18px 34px 0;">
+				<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:900px;background:#173f46;border:1px solid #315c61;">
+					<tr><td class="sipalay-brand" bgcolor="#173f46" style="background:#173f46;border-top:4px solid #d69b4d;padding:24px 34px 0;">
 						<table role="presentation" cellspacing="0" cellpadding="0"><tr>
 							<td align="center" valign="middle" width="44" height="44" bgcolor="#173f46" style="width:44px;height:44px;border-radius:50%;background:#173f46;">
-								<img src="${logoUrl}" width="38" height="38" alt="Sipalay logo" style="display:block;width:38px;height:38px;border:0;">
+				<img src="cid:sipalay-mark" width="38" height="38" alt="Sipalay logo" style="display:block;width:38px;height:38px;border:0;">
 							</td>
 							<td style="padding-left:11px;">
 								<p class="sipalay-brand-name" style="margin:0;color:#fffdf8;font-family:Georgia,'Times New Roman',serif;font-size:19px;font-weight:bold;">Sipalay</p>
@@ -99,27 +106,27 @@ export async function POST({ request }) {
 						</tr></table>
 					</td></tr>
 					<tr><td bgcolor="#173f46" style="background:#173f46;padding:18px 34px 26px;">
-						<p style="margin:0 0 12px;color:#f2c982;font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;">New visitor inquiry</p>
-						<h1 style="margin:0;color:#ffffff;font-size:30px;line-height:1.2;">Someone reached out about Sipalay</h1>
-						<p style="margin:12px 0 0;color:#e4eee9;font-size:16px;line-height:1.6;">A message came in through your visitor guide.</p>
+						<p style="margin:0 0 12px;color:#e9b76f;font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;">New visitor inquiry</p>
+						<h1 style="margin:0;color:#fffdf8;font-size:34px;line-height:1.12;">Someone reached out about Sipalay</h1>
+						<p style="margin:12px 0 0;color:#dcebe5;font-size:16px;line-height:1.6;">A message came in through your visitor guide.</p>
 					</td></tr>
 					<tr><td style="padding:30px 34px 34px;">
-						<p style="margin:0 0 8px;color:#285b49;font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;">From</p>
-						<p style="margin:0;color:#183d43;font-size:24px;font-weight:bold;line-height:1.35;">${safeName}</p>
-						<p style="margin:5px 0 22px;font-size:15px;line-height:1.5;"><a href="mailto:${safeEmail}" style="color:#285b49;text-decoration:underline;">${safeEmail}</a></p>
-						<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border:1px solid #d9ded5;border-radius:12px;">
+						<p style="margin:0 0 8px;color:#e9b76f;font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;">From</p>
+						<p style="margin:0;color:#fffdf8;font-size:24px;font-weight:bold;line-height:1.35;">${safeName}</p>
+						<p style="margin:5px 0 22px;font-size:15px;line-height:1.5;"><a href="mailto:${safeEmail}" style="color:#48a6a1;text-decoration:underline;">${safeEmail}</a></p>
+						<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border:1px solid #54777a;background:#21474a;">
 							<tr><td style="padding:18px 20px;">
-								<p style="margin:0 0 10px;color:#285b49;font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;">Message</p>
-								<p style="margin:0;color:#183d43;font-size:16px;line-height:1.7;">${safeMessage}</p>
+								<p style="margin:0 0 10px;color:#e9b76f;font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;">Message</p>
+								<p style="margin:0;color:#fffdf8;font-size:16px;line-height:1.7;">${safeMessage}</p>
 							</td></tr>
 						</table>
 						<table role="presentation" cellspacing="0" cellpadding="0" style="margin-top:24px;">
-							<tr><td align="center" style="border-radius:999px;background:#e9b76f;">
+							<tr><td align="center" style="background:#d69b4d;">
 								<a href="mailto:${safeEmail}?subject=Reply%20to%20your%20Sipalay%20inquiry" style="display:inline-block;padding:15px 24px;color:#173f46;font-size:15px;font-weight:bold;text-decoration:none;">Reply to ${safeName}</a>
 							</td></tr>
 						</table>
 					</td></tr>
-					<tr><td style="padding:18px 32px 24px;color:#566c67;font-size:12px;line-height:1.5;">Sipalay Visitor Guide · A slower way to meet the coast.</td></tr>
+					<tr><td style="padding:18px 32px 24px;color:#afc5bf;font-size:12px;line-height:1.5;">Sipalay Coastal Heritage Guide</td></tr>
 				</table>
 			</td></tr>
 		</table>

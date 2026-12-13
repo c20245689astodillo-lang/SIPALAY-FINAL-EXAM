@@ -1,0 +1,26 @@
+---
+import type { HeritagePlace } from "../data/heritage";
+
+interface Props {
+	heritage: HeritagePlace;
+	index: number;
+}
+
+const { heritage, index } = Astro.props;
+---
+
+<article class="content-card heritage-card reveal">
+	<figure class="card-image">
+		<img src={heritage.imageSrc} alt={heritage.imageAlt} loading="lazy" />
+	</figure>
+	<div class="card-copy">
+		<span class="card-number">{String(index + 1).padStart(2, "0")} · {heritage.category}</span>
+		<h3>{heritage.name}</h3>
+		<p class="card-location"><strong>Where:</strong> {heritage.location}</p>
+		<p>{heritage.description}</p>
+		<div class="card-links">
+			<a class="reference-link" href={heritage.mapUrl} target="_blank" rel="noreferrer">Find on map <span aria-hidden="true">↗</span></a>
+			<a class="reference-link" href={heritage.sourceUrl} target="_blank" rel="noreferrer">Source <span aria-hidden="true">↗</span></a>
+		</div>
+	</div>
+</article>

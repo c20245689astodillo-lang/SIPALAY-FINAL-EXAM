@@ -5,13 +5,30 @@ interface Props {
 	description: string;
 	imageSrc: string;
 	imageAlt: string;
+	slides?: string[];
 }
 
-const { eyebrow, title, description, imageSrc, imageAlt } = Astro.props;
+const { eyebrow, title, description, imageSrc, imageAlt, slides = [] } = Astro.props;
+const hasSlideshow = slides.length > 1;
 ---
 
 <section class="home-hero page-hero" aria-labelledby="page-title">
-	<img class="home-hero-photo" src={imageSrc} alt={imageAlt} fetchpriority="high" />
+	{hasSlideshow ? (
+		<div class="home-hero-photo-frame" data-photo-slideshow aria-hidden="true">
+			{slides.map((photo, index) => (
+				<img
+					class:list={["home-hero-photo", "photo-slide", index === 0 && "is-active"]}
+					src={index === 0 ? photo : undefined}
+					data-src={index === 0 ? undefined : photo}
+					alt=""
+					fetchpriority={index === 0 ? "high" : undefined}
+					decoding="async"
+				/>
+			))}
+		</div>
+	) : (
+		<img class="home-hero-photo" src={imageSrc} alt={imageAlt} fetchpriority="high" />
+	)}
 	<div class="home-hero-shade" aria-hidden="true"></div>
 	<div class="home-hero-content page-shell">
 		<p class="hero-location">{eyebrow}</p>

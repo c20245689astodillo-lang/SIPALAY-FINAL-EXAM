@@ -1,22 +1,25 @@
 import { festivals } from "./festivals";
 import { landmarks } from "./landmarks";
 
+const sugarBeach = landmarks.find(({ name }) => name === "Sugar Beach")!;
+const campomanesBay = landmarks.find(({ name }) => name === "Campomanes Bay")!;
+
 export const featuredHighlights = [
 	{
 		kind: "Coastal landmark",
-		title: landmarks[0].name,
+		title: sugarBeach.name,
 		text: "A west-facing shoreline in Barangay Nauhang. Confirm the route to your accommodation before you set out.",
-		imageSrc: landmarks[0].imageSrc,
-		imageAlt: landmarks[0].imageAlt,
+		imageSrc: sugarBeach.imageSrc,
+		imageAlt: sugarBeach.imageAlt,
 		href: "/landmarks/",
 		linkText: "Explore the coast",
 	},
 	{
 		kind: "Nature & seascape",
-		title: landmarks[1].name,
+		title: campomanesBay.name,
 		text: "A sheltered bay on Sipalay's south coast. Ask local operators about current boat, dive, and sea conditions.",
-		imageSrc: landmarks[1].imageSrc,
-		imageAlt: landmarks[1].imageAlt,
+		imageSrc: campomanesBay.imageSrc,
+		imageAlt: campomanesBay.imageAlt,
 		href: "/landmarks/",
 		linkText: "Explore the bay",
 	},

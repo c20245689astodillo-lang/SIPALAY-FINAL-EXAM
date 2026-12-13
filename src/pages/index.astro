@@ -1,22 +1,49 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { featuredHighlights } from "../data/featuredHighlights";
+import { festivals } from "../data/festivals";
+import { heritagePlaces } from "../data/heritage";
+import { landmarks } from "../data/landmarks";
 import sugarBeachPhoto from "./images/sugar-beach.jpg";
+import sipalayHeroPhoto from "./images/sipalay-beach-paolobon140.jpg";
+import pumpBoatPhoto from "./images/sipalay-pump-boat-thetalltexan.jpg";
+
+const homeBackgroundPhotos = Array.from(
+	new Set([
+		sugarBeachPhoto.src,
+		...landmarks.map(({ imageSrc }) => imageSrc),
+		...festivals.map(({ imageSrc }) => imageSrc),
+		...heritagePlaces.map(({ imageSrc }) => imageSrc),
+		sipalayHeroPhoto.src,
+		pumpBoatPhoto.src,
+	]),
+);
 ---
 
 <BaseLayout
 	title="Sipalay City, Negros Occidental"
-	description="Discover Sipalay, the apple of the Sugar Island's eye, through coastal landmarks, local celebrations, and community stories."
+	description="Discover Sipalay City, the Jewel of the Sugar Island, through coastal landmarks, local celebrations, and community stories."
 >
 	<section class="home-hero" aria-labelledby="home-title">
-		<img class="home-hero-photo" src={sugarBeachPhoto.src} alt="" fetchpriority="high" />
+		<div class="home-hero-photo-frame" data-photo-slideshow aria-hidden="true">
+			{homeBackgroundPhotos.map((photo, index) => (
+				<img
+					class:list={["home-hero-photo", "photo-slide", index === 0 && "is-active"]}
+					src={index === 0 ? photo : undefined}
+					data-src={index === 0 ? undefined : photo}
+					alt=""
+					fetchpriority={index === 0 ? "high" : undefined}
+					decoding="async"
+				/>
+			))}
+		</div>
 		<div class="home-hero-shade" aria-hidden="true"></div>
 		<div class="home-hero-content page-shell">
 			<p class="hero-location">Negros Occidental · Philippines</p>
 			<h1 id="home-title">A slower way to meet <em>Sipalay.</em></h1>
 			<p class="hero-tagline">Discover Sipalay, the apple of the Sugar Island's eye, through its coastal landmarks, local celebrations, and stories.</p>
 			<div class="hero-actions">
-				<a class="button button-primary" href="/landmarks/">Explore places <span aria-hidden="true">→</span></a>
+				<a class="button button-primary" href="/landmarks/">Explore places</a>
 				<a class="button button-secondary" href="/visit/">Plan your visit <span aria-hidden="true">↗</span></a>
 			</div>
 		</div>
@@ -25,12 +52,12 @@ import sugarBeachPhoto from "./images/sugar-beach.jpg";
 	<section class="section" aria-labelledby="overview-title">
 		<div class="page-shell overview-layout reveal">
 			<div class="overview-title">
-				<span class="eyebrow">Get to know the city</span>
-				<h2 id="overview-title">A coast shaped by community and change.</h2>
+				<span class="eyebrow">The story of Sipalay</span>
+				<h2 id="overview-title">A city with stories beneath the surface.</h2>
 			</div>
 			<div class="overview-copy">
-				<p>Sipalay sits on the southwest coast of Negros Occidental, where beaches, bays, islands, and inland landscapes are part of everyday local life. The city's story also carries a copper-mining heritage that shaped its growth.</p>
-				<p>Use this guide to choose places to visit, find their locations, and discover local celebrations. Routes, sea conditions, and event programs can change, so confirm the latest details with local hosts before you travel.</p>
+				<p>Sipalay's southwest coast gathers limestone caves, green islets, and fishing communities under one wide horizon. Its copper-mining and wartime histories offer another way to read the city.</p>
+				<p>Start with the landmarks, then explore heritage and celebrations. Check local access and event details before you go.</p>
 				<a class="text-link" href="/visit/">Plan a thoughtful visit <span aria-hidden="true">→</span></a>
 			</div>
 		</div>
@@ -40,10 +67,10 @@ import sugarBeachPhoto from "./images/sugar-beach.jpg";
 		<div class="page-shell">
 			<div class="section-heading reveal">
 				<div>
-					<span class="eyebrow">A first look</span>
-					<h2 id="highlights-title">Three ways into Sipalay.</h2>
+					<span class="eyebrow">Find your starting point</span>
+					<h2 id="highlights-title">Choose a Sipalay story.</h2>
 				</div>
-				<p>Coastal places and local celebrations offer a starting point for exploring the city.</p>
+				<p>Follow the shore, look into the city's past, or join a celebration.</p>
 			</div>
 			<div class="card-grid">
 				{featuredHighlights.map((item, index) => (
@@ -65,16 +92,19 @@ import sugarBeachPhoto from "./images/sugar-beach.jpg";
 
 	<section class="section" aria-labelledby="explore-title">
 		<div class="page-shell explore-panel reveal">
-			<div>
+			<figure class="explore-panel-image">
+				<img src={featuredHighlights[1].imageSrc} alt={featuredHighlights[1].imageAlt} loading="lazy" />
+			</figure>
+			<div class="explore-panel-content">
 				<span class="eyebrow">Keep exploring</span>
 				<h2 id="explore-title">Plan around the details.</h2>
 				<p>Check local access, sea conditions, and festival dates before you travel. The visitor guide gathers practical notes and gives you a way to send a question.</p>
+				<nav class="explore-links" aria-label="Explore the guide">
+					<a class="button button-secondary" href="/landmarks/">Heritage &amp; landmarks</a>
+					<a class="button button-secondary" href="/festivals/">Festivals &amp; calendar</a>
+					<a class="button button-secondary" href="/visit/">Visitor guide</a>
+				</nav>
 			</div>
-			<nav class="explore-links" aria-label="Explore the guide">
-				<a class="button button-secondary" href="/landmarks/">Heritage &amp; landmarks</a>
-				<a class="button button-secondary" href="/festivals/">Festivals &amp; calendar</a>
-				<a class="button button-secondary" href="/visit/">Visitor guide</a>
-			</nav>
 		</div>
 	</section>
 </BaseLayout>

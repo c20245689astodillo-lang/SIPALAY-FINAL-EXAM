@@ -126,29 +126,32 @@ motion.add("(prefers-reduced-motion: reduce)", () => {
 	if (progressBar) gsap.set(progressBar, { scaleX: 0 });
 });
 
-// Extra coastal motion inspired by the reference site; the required classwork
-// animations above remain unchanged.
 const coastalMotion = gsap.matchMedia();
 
-coastalMotion.add("(prefers-reduced-motion: no-preference) and (min-width: 761px)", () => {
-	gsap.utils.toArray(".home-hero").forEach((hero) => {
-		const photo = hero.querySelector(".home-hero-photo");
-		if (!photo) return;
+function addCoastalParallax(query, scale, yPercent) {
+	coastalMotion.add(query, () => {
+		gsap.utils.toArray(".home-hero").forEach((hero) => {
+			const photos = gsap.utils.toArray(hero.querySelectorAll(".home-hero-photo"));
+			if (!photos.length) return;
 
-		gsap.to(photo, {
-			scale: 1.1,
-			yPercent: 5,
-			ease: "none",
-			scrollTrigger: {
-				trigger: hero,
-				start: "top top",
-				end: "bottom top",
-				scrub: 0.8,
-				invalidateOnRefresh: true,
-			},
+			gsap.to(photos, {
+				scale,
+				yPercent,
+				ease: "none",
+				scrollTrigger: {
+					trigger: hero,
+					start: "top top",
+					end: "bottom top",
+					scrub: 0.8,
+					invalidateOnRefresh: true,
+				},
+			});
 		});
 	});
-});
+}
+
+addCoastalParallax("(prefers-reduced-motion: no-preference) and (min-width: 761px)", 1.08, 4);
+addCoastalParallax("(prefers-reduced-motion: no-preference) and (max-width: 760px)", 1.035, 2.5);
 
 coastalMotion.add("(prefers-reduced-motion: no-preference)", () => {
 	gsap.utils.toArray(".card-image img").forEach((image) => {

@@ -4,6 +4,7 @@ import ContactForm from "../components/ContactForm.astro";
 import PageHeader from "../components/PageHeader.astro";
 import Section from "../components/Section.astro";
 import pumpBoatPhoto from "./images/sipalay-pump-boat-thetalltexan.jpg";
+import { landmarks } from "../data/landmarks";
 
 ---
 
@@ -18,33 +19,53 @@ import pumpBoatPhoto from "./images/sipalay-pump-boat-thetalltexan.jpg";
 		imageSrc={pumpBoatPhoto.src}
 		imageAlt="A pump boat on Sipalay's coastal water, viewed from Perth Paradise Resort"
 	/>
-	<Section
-		id="visitor-information"
-		eyebrow="Before you set out"
-		title="Practical visitor information."
-		description="Routes and conditions vary. Confirm transport, boat access, and event schedules with local operators and official city channels."
-	>
-		<div class="info-grid">
-			<article class="info-card reveal">
-				<span class="card-number">01 · GETTING HERE</span>
-				<h3>Get to Sipalay, then confirm the final leg</h3>
-				<p>Buses connect Sipalay with Bacolod and Dumaguete. Check the operator for current schedules, then confirm the best drop-off and onward route with your accommodation. Access differs by beach, so do not rely on a general map pin for the final stretch.</p>
-				<a class="reference-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sipalay+City,+Negros+Occidental,+Philippines" target="_blank" rel="noreferrer">Open directions to Sipalay <span aria-hidden="true">↗</span></a>
-			</article>
-			<article class="info-card reveal">
-				<span class="card-number">02 · WHEN TO VISIT</span>
-				<h3>Choose when to visit</h3>
-				<p>December to May is often the drier window for coastal trips. Weather and sea conditions still vary, so check a local forecast and confirm boat outings with your operator before you go.</p>
-				<a class="reference-link" href="https://negros.travel/destinations/sipalay" target="_blank" rel="noreferrer">See current regional visitor notes <span aria-hidden="true">↗</span></a>
-			</article>
-			<article class="info-card reveal">
-				<span class="card-number">03 · CITY TOURISM OFFICE</span>
-				<h3>Ask the local tourism desk</h3>
-				<p>The City Tourism Development and Promotion Office's published Citizens Charter lists weekday hours as 8:00 a.m.–5:00 p.m., without a noon break. Confirm current hours and contact details before visiting.</p>
-				<a class="reference-link" href="https://sipalaycity.gov.ph/wp-content/uploads/2023/10/Citizens-Charter-2022.pdf" target="_blank" rel="noreferrer">Read the Sipalay City Citizens Charter <span aria-hidden="true">↗</span></a>
-			</article>
+	<section class="section visitor-checks-section" id="visitor-information" aria-labelledby="visitor-information-title">
+		<div class="page-shell visitor-checks-layout">
+			<div class="visitor-checks-main reveal">
+				<span class="eyebrow">Before you set out</span>
+				<h2 id="visitor-information-title">A few practical checks.</h2>
+				<p class="visitor-checks-intro">Check routes, weather, sea access, and event schedules with current local sources before you travel.</p>
+				<div class="visitor-checks-list">
+					<article class="visitor-check-row">
+						<span class="visitor-check-number">01</span>
+						<div class="visitor-check-copy">
+							<h3>Confirm the final leg</h3>
+							<p>Check bus schedules and confirm your onward route with your accommodation.</p>
+							<a class="reference-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sipalay+City,+Negros+Occidental,+Philippines" target="_blank" rel="noreferrer">Open directions to Sipalay <span aria-hidden="true">↗</span></a>
+						</div>
+					</article>
+					<article class="visitor-check-row">
+						<span class="visitor-check-number">02</span>
+						<div class="visitor-check-copy">
+							<h3>Choose when to visit</h3>
+							<p>December to May is often drier. Check the forecast and confirm sea conditions before you go.</p>
+							<a class="reference-link" href="https://negros.travel/destinations/sipalay" target="_blank" rel="noreferrer">See regional visitor notes <span aria-hidden="true">↗</span></a>
+						</div>
+					</article>
+					<article class="visitor-check-row">
+						<span class="visitor-check-number">03</span>
+						<div class="visitor-check-copy">
+							<h3>Ask the local tourism desk</h3>
+							<p>Confirm current office hours and visitor information with the City Tourism Office.</p>
+							<a class="reference-link" href="https://sipalaycity.gov.ph/wp-content/uploads/2023/10/Citizens-Charter-2022.pdf" target="_blank" rel="noreferrer">Read the Sipalay City Citizens Charter <span aria-hidden="true">↗</span></a>
+						</div>
+					</article>
+				</div>
+			</div>
+			<figure class="visitor-checks-photo photo-slideshow reveal" data-photo-slideshow aria-label="More places to discover in Sipalay">
+				{landmarks.map((landmark, index) => (
+					<img
+						class:list={["visitor-check-photo", "photo-slide", index === 0 && "is-active"]}
+						src={index === 0 ? landmark.imageSrc : undefined}
+						data-src={index === 0 ? undefined : landmark.imageSrc}
+						alt={landmark.imageAlt}
+						aria-hidden={index === 0 ? undefined : "true"}
+						decoding="async"
+					/>
+				))}
+			</figure>
 		</div>
-	</Section>
+	</section>
 
 	<Section
 		id="visitor-feedback"

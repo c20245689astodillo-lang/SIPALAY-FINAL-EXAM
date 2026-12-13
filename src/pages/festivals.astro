@@ -8,20 +8,21 @@ import { festivals } from "../data/festivals";
 
 <BaseLayout
 	title="Festivals & Cultural Calendar"
-	description="Explore four Sipalay City festivals and cultural events through photographs and visitor tips."
+	description="Explore Sipalay City festivals and cultural events through photographs and visitor tips."
 >
 	<PageHeader
-		eyebrow="Dance, kites, food, and barangay fiestas"
-		title="Festivals & cultural calendar"
-		description="Sipalay's celebrations bring local history, coastal traditions, and creativity into public life."
+		eyebrow="Kites, dance, and community"
+		title="When Sipalay gathers, the city comes alive."
+		description="Kite makers, dancers, fishers, and neighbors bring local stories into the streets. Check city announcements for current schedules."
 		imageSrc={festivals[0].imageSrc}
 		imageAlt={festivals[0].imageAlt}
+		slides={festivals.map(({ imageSrc }) => imageSrc)}
 	/>
 
 	<Section
 		id="festival-calendar"
 		eyebrow="Gather through the year"
-		title="Four local celebrations."
+		title="A year of color, rhythm, and community."
 		description="Dates and programs can change. Confirm current details with Sipalay City before traveling for an event."
 	>
 		<div class="content-grid festival-grid">

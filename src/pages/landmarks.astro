@@ -1,30 +1,32 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import HeritageCard from "../components/HeritageCard.astro";
 import LandmarkCard from "../components/LandmarkCard.astro";
 import PageHeader from "../components/PageHeader.astro";
 import Section from "../components/Section.astro";
 import sipalayHeroPhoto from "./images/sipalay-beach-paolobon140.jpg";
 
 import { landmarks } from "../data/landmarks";
+import { heritagePlaces } from "../data/heritage";
 ---
 
 <BaseLayout
-	title="Heritage & Landmarks"
-	description="Explore six coastal landmarks and natural places around Sipalay City."
+	title="Landmarks in Sipalay"
+	description="Explore Sipalay's coastline, caves, islands, and civic landmarks."
 >
 	<PageHeader
-		eyebrow="Places, coastlines, and memory"
-		title="Heritage & landmarks"
-		description="Explore Sipalay's beaches, islands, sheltered waters, and limestone caves, with each place located across the city's coast and barangays."
+		eyebrow="Caves, islands, and coastlines"
+		title="Explore Sipalay, beyond the shore."
+		description="From limestone caves and green islets to sheltered bays, explore the places that give this coast its character."
 		imageSrc={sipalayHeroPhoto.src}
 		imageAlt="A wide shoreline with boats and green hills along Sipalay's coast"
+		slides={landmarks.map(({ imageSrc }) => imageSrc)}
 	/>
 
 	<Section
 		id="attraction-map"
 		eyebrow="Find your bearings"
 		title="Sipalay on the map."
-		description="This map marks the city center. Use the map links on each attraction card to look up individual places and plan local transport."
 	>
 		<div class="map-frame">
 			<iframe
@@ -42,12 +44,23 @@ import { landmarks } from "../data/landmarks";
 	<Section
 		id="landmark-catalog"
 		variant="tinted"
-		eyebrow="Explore the city"
-		title="Six places to start."
-		description="Check current access and conditions locally before traveling to any beach, island, or marine site."
+		eyebrow="Start exploring"
+		title="A different view at every turn."
+		description="Check local access and conditions before visiting beaches, islands, marine areas, or public places."
 	>
 		<div class="content-grid landmark-grid">
 			{landmarks.map((landmark, index) => <LandmarkCard landmark={landmark} index={index} />)}
+		</div>
+	</Section>
+
+	<Section
+		id="heritage-stories"
+		eyebrow="History & memory"
+		title="History, held in place."
+		description="A wartime ship's bell and former copper-mining works carry Sipalay's past into the present. Confirm local access before visiting heritage sites."
+	>
+		<div class="content-grid heritage-grid">
+			{heritagePlaces.map((heritage, index) => <HeritageCard heritage={heritage} index={index} />)}
 		</div>
 	</Section>
 </BaseLayout>
